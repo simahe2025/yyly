@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>悦音智语 · AI智能体融入高校心理健康教育</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<meta name="referrer" content="no-referrer">
 <style>
 :root {
   --crimson: #9B1A2F;
@@ -601,244 +600,6 @@ footer {
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.visible { opacity: 1; transform: none; }
 
-/* ══════════════════════════════════════
-   ASSESSMENT OVERLAY  (前测 / 后测)
-══════════════════════════════════════ */
-#assess-overlay {
-  position: fixed; inset: 0; z-index: 1000;
-  background: rgba(10,6,6,0.96);
-  backdrop-filter: blur(8px);
-  display: flex; align-items: flex-start; justify-content: center;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 1.5rem 1rem;
-  animation: ao-in .4s ease;
-}
-#assess-overlay.hidden { display: none; }
-@keyframes ao-in {
-  from { opacity: 0; } to { opacity: 1; }
-}
-.ao-card {
-  background: #1A1212;
-  border: 1px solid rgba(201,168,76,0.2);
-  border-radius: 1.2rem;
-  width: 100%; max-width: 780px;
-  padding: 2rem 2.2rem;
-  box-shadow: 0 24px 80px rgba(0,0,0,0.6);
-  position: relative;
-  margin: auto;
-}
-/* step indicator */
-.ao-steps {
-  display: flex; gap: .5rem; margin-bottom: 2rem;
-}
-.ao-step-dot {
-  height: 4px; flex: 1; border-radius: 2px;
-  background: rgba(255,255,255,0.1);
-  transition: background .35s;
-}
-.ao-step-dot.done { background: var(--crimson); }
-.ao-step-dot.active { background: var(--gold); }
-
-/* welcome screen */
-.ao-welcome-icon { font-size: 3rem; text-align: center; margin-bottom: 1rem; }
-.ao-welcome-title {
-  font-family: 'Noto Serif SC', serif;
-  font-size: 1.5rem; font-weight: 800;
-  color: var(--white); text-align: center; margin-bottom: .6rem;
-}
-.ao-welcome-sub {
-  font-size: .88rem; color: rgba(255,255,255,0.5);
-  text-align: center; line-height: 1.8; margin-bottom: 1.5rem;
-}
-.ao-notice {
-  background: rgba(201,168,76,0.06);
-  border: 1px solid rgba(201,168,76,0.2);
-  border-radius: .7rem; padding: 1rem 1.2rem;
-  font-size: .78rem; color: rgba(255,255,255,0.55);
-  line-height: 1.8; margin-bottom: 2rem;
-}
-.ao-notice strong { color: var(--gold-light); }
-
-/* section title */
-.ao-section-label {
-  font-size: .7rem; font-weight: 700; letter-spacing: .2em;
-  color: var(--crimson-light); text-transform: uppercase;
-  margin-bottom: .5rem;
-}
-.ao-section-title {
-  font-family: 'Noto Serif SC', serif;
-  font-size: 1.15rem; font-weight: 800; color: var(--white);
-  margin-bottom: .4rem;
-}
-.ao-instr {
-  font-size: .78rem; color: rgba(255,255,255,0.4);
-  line-height: 1.7; margin-bottom: 1.5rem;
-}
-
-/* question rows */
-.ao-questions { display: flex; flex-direction: column; gap: 1rem; }
-.ao-q {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: .7rem; padding: 1rem 1.2rem;
-  transition: border-color .2s;
-}
-.ao-q.answered { border-color: rgba(201,168,76,0.25); }
-.ao-q-text {
-  font-size: .85rem; color: rgba(255,255,255,0.8);
-  line-height: 1.6; margin-bottom: .75rem;
-  display: flex; gap: .6rem; align-items: flex-start;
-}
-.ao-q-num {
-  background: var(--crimson); color: white;
-  border-radius: 50%; width: 20px; height: 20px; min-width: 20px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: .65rem; font-weight: 700; margin-top: .1rem;
-}
-.ao-options {
-  display: grid; grid-template-columns: repeat(4,1fr); gap: .5rem;
-}
-.ao-opt {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: .5rem; padding: .6rem .3rem;
-  cursor: pointer; text-align: center;
-  transition: background .18s, border-color .18s, transform .15s;
-  display: flex; flex-direction: column; align-items: center; gap: .25rem;
-}
-.ao-opt:hover { background: rgba(201,168,76,0.08); border-color: rgba(201,168,76,0.25); transform: translateY(-1px); }
-.ao-opt.selected { background: rgba(155,26,47,0.2); border-color: rgba(155,26,47,0.5); }
-.ao-opt-score { font-size: 1rem; font-weight: 800; color: var(--gold-light); }
-.ao-opt-label { font-size: .6rem; color: rgba(255,255,255,0.4); line-height: 1.3; }
-
-/* progress bar */
-.ao-progress-wrap {
-  height: 4px; background: rgba(255,255,255,0.08);
-  border-radius: 2px; margin-bottom: 1.5rem; overflow: hidden;
-}
-.ao-progress-bar {
-  height: 100%; background: linear-gradient(90deg, var(--crimson), var(--gold));
-  border-radius: 2px; transition: width .4s ease;
-}
-
-/* result screen */
-.ao-result-scores {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 1rem; margin: 1.5rem 0;
-}
-.ao-score-box {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: .8rem; padding: 1.2rem; text-align: center;
-}
-.ao-score-box-label { font-size: .72rem; color: rgba(255,255,255,0.4); margin-bottom: .4rem; letter-spacing: .06em; }
-.ao-score-box-num {
-  font-family: 'Noto Serif SC', serif;
-  font-size: 2.4rem; font-weight: 900; line-height: 1;
-}
-.ao-score-box-level { font-size: .78rem; font-weight: 600; margin-top: .35rem; }
-.ao-score-box.phq .ao-score-box-num { color: var(--crimson-light); }
-.ao-score-box.gad .ao-score-box-num { color: #F59E0B; }
-.ao-interp {
-  font-size: .82rem; color: rgba(255,255,255,0.55);
-  line-height: 1.85; background: rgba(255,255,255,0.03);
-  border-radius: .6rem; padding: 1rem 1.2rem; margin-bottom: 1.2rem;
-}
-.ao-interp-item {
-  display: flex; gap: .6rem; margin-bottom: .4rem; align-items: flex-start;
-}
-.ao-interp-dot {
-  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: .35rem;
-}
-
-/* compare screen */
-.ao-compare {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0;
-}
-.ao-compare-col { }
-.ao-compare-title {
-  font-size: .72rem; color: rgba(255,255,255,0.4);
-  text-align: center; margin-bottom: .8rem; letter-spacing: .08em;
-}
-.ao-bar-wrap { margin-bottom: .8rem; }
-.ao-bar-label {
-  display: flex; justify-content: space-between;
-  font-size: .72rem; color: rgba(255,255,255,0.5); margin-bottom: .3rem;
-}
-.ao-bar-track { height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
-.ao-bar-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
-.ao-bar-fill.phq { background: var(--crimson); }
-.ao-bar-fill.gad { background: #F59E0B; }
-.ao-diff-row {
-  display: flex; justify-content: center; gap: 2rem; margin: 1rem 0;
-}
-.ao-diff-item { text-align: center; }
-.ao-diff-num {
-  font-family: 'Noto Serif SC', serif;
-  font-size: 1.8rem; font-weight: 900;
-}
-.ao-diff-num.better { color: #4ADE80; }
-.ao-diff-num.worse  { color: #F87171; }
-.ao-diff-num.same   { color: rgba(255,255,255,0.4); }
-.ao-diff-sub { font-size: .7rem; color: rgba(255,255,255,0.4); margin-top: .2rem; }
-
-/* buttons */
-.ao-btn-row { display: flex; gap: .8rem; margin-top: 1.8rem; flex-wrap: wrap; }
-.ao-btn-primary {
-  flex: 1; min-width: 120px; background: var(--crimson); color: white;
-  border: none; border-radius: .6rem; padding: .8rem 1.5rem;
-  font-size: .9rem; font-weight: 700; cursor: pointer;
-  font-family: 'Noto Sans SC', sans-serif;
-  transition: background .2s, transform .15s;
-}
-.ao-btn-primary:hover { background: var(--crimson-light); transform: translateY(-1px); }
-.ao-btn-secondary {
-  background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.55);
-  border: 1px solid rgba(255,255,255,0.12); border-radius: .6rem;
-  padding: .8rem 1.2rem; font-size: .85rem; cursor: pointer;
-  font-family: 'Noto Sans SC', sans-serif;
-  transition: background .2s;
-}
-.ao-btn-secondary:hover { background: rgba(255,255,255,0.1); }
-.ao-skip { display: block; text-align: center; margin-top: 1rem; font-size: .72rem; color: rgba(255,255,255,0.2); cursor: pointer; }
-.ao-skip:hover { color: rgba(255,255,255,0.4); }
-
-/* post-test trigger button */
-#post-test-btn {
-  position: fixed; bottom: 156px; left: 24px; z-index: 202;
-  background: rgba(90,122,106,0.9);
-  border: 1px solid rgba(90,122,106,0.4);
-  backdrop-filter: blur(10px);
-  border-radius: 2em; padding: .45rem 1rem;
-  cursor: pointer; display: none;
-  color: white; font-size: .75rem; font-weight: 600;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-  transition: background .2s, transform .2s;
-  font-family: 'Noto Sans SC', sans-serif;
-}
-#post-test-btn:hover { background: rgba(90,122,106,1); transform: translateY(-1px); }
-#post-test-btn.visible { display: flex; align-items: center; gap: .5rem; }
-
-/* Feishu iframe */
-.ao-feishu-wrap {
-  width: 100%;
-  height: 70vh;
-  min-height: 420px;
-  border-radius: .8rem;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.08);
-  background: #fff;
-  margin-top: .8rem;
-}
-.ao-feishu-wrap iframe {
-  width: 100%; height: 100%; border: none; display: block;
-}
-@media(max-width:600px){
-  .ao-feishu-wrap { height: 65vh; min-height: 360px; }
-  .ao-card { padding: 1.4rem 1rem; }
-}
-
 /* ── AUDIO PLAYER ── */
 #audio-player {
   position: fixed;
@@ -1211,86 +972,69 @@ footer {
   .res-grid { grid-template-columns: 1fr; }
   .res-link-grid { grid-template-columns: 1fr; }
 }
+html{scroll-padding-top:72px}
+.hero-tagline,.hero-subtitle{color:#ede4d9}.hero-tagline{margin-bottom:1.6rem}
+.hero{padding-block:100px 96px}.hero-scroll{display:none}
+button.btn-outline{background:transparent;font-family:inherit;cursor:pointer}
+.ai-entry-card{display:flex;flex-direction:column;align-items:center}
+.ai-entry-card-btn{margin-top:auto}
+#ai-entry .section-body{color:#e8dfd6}
+#resources .res-card-title{color:#fff}
+.res-panel.active{scroll-margin-top:76px}
+@media(max-width:900px){.stats-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.stat-item{min-width:0}.stat-label{letter-spacing:0}}
+.quick{display:flex;gap:12px;align-items:center}
+.quick a{padding:.6rem;color:var(--crimson-deep);font-weight:700;font-size:.92rem;text-decoration:underline;text-underline-offset:4px}
+.quick a:first-child{display:none}
+#get-help{padding:1.4rem 6vw;background:#fff4e2;line-height:1.9;color:#38241c}
+#get-help a,.risk-actions a{color:#88192d;font-weight:bold;text-decoration:underline;padding:5px}
+#get-help p{max-width:1040px;margin:.4rem auto}
+.access-note{max-width:44rem;margin:1.2rem auto;color:#f4e3d1;font-size:.9rem;line-height:1.7}
+.access-note a{color:inherit;text-decoration:underline}
+#audio-player.hidden{display:none}
+#audio-player,#mood-bubble{max-height:calc(100dvh - 126px);overflow:auto;max-width:calc(100vw - 40px)}
+#resources .res-card-body,#resources .res-link-desc,#ai-entry .ai-entry-card-sub{color:#ded5cf}
+:focus-visible{outline:3px solid #da9036;outline-offset:3px}
+.ap-btn,.ap-close,.mb-close,#audio-toggle{min-height:40px}
+@media(max-width:1160px){.nav-links{display:none}.quick a:first-child{display:block}}
+@media(max-width:600px){.quick{gap:2px}.quick a{padding:.5rem;font-size:.85rem}.hero{padding:90px 5vw 86px}.hero-scroll{display:none}.hero-cta-row{gap:.6rem}.hero-cta-row a,.hero-cta-row button{padding:.72rem 1rem}.access-note{font-size:.85rem}.hero-content{width:100%}#audio-toggle{bottom:12px;left:12px}.ai-entry-card{width:100%;padding:1.2rem}.ai-bubble-hint span{display:block}.hero-content{padding:0}.res-tabs{gap:.35rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal,.hero-content>*{opacity:1!important;transform:none!important}}
+.self-check{margin:2rem auto;color:#fff;line-height:2;text-align:center}
+.self-check button{background:#fff4db;color:#59232c;min-height:44px;padding:.5rem 1rem;margin:.6rem;border-radius:1.5rem;cursor:pointer}
+.ai-bubble-hint span{color:#f2e1cc}.ai-entry-card-btn{min-height:44px}
+
+/* Narrow screens and touch controls */
+@media(max-width:900px){
+ .stat-number{font-size:clamp(1.38rem,7.2vw,2rem);font-variant-numeric:tabular-nums}
+ .stat-label{color:#f6e7e4;line-height:1.55}
+ .stats-strip{padding-inline:4vw;gap:1.1rem .6rem}
+ #audio-toggle{position:static;display:none}
+ #audio-player{left:50%;bottom:18px;margin:0;transform:translateX(-50%);width:min(340px,92vw);max-height:calc(100dvh - 100px)}
+ #mood-bubble{bottom:20px;max-height:calc(100dvh - 100px)}
+ .ap-btn,.ap-close,.mb-close,.ap-cat-btn{min-width:36px;min-height:38px}
+ .ap-track-btn{min-height:46px}
+ #ai-entry,#resources{padding-block:3.3rem!important}
+ .section-body,.ai-entry-card-sub{font-size:.93rem}
+ .quick a{display:inline-flex;align-items:center;min-height:44px}
+ .ai-bubble-hint span{flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:375px){
+ .stats-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-cta-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+ .hero-cta-row a,.hero-cta-row button{justify-content:center;font-size:.84rem;padding:.75rem .25rem}
+ .scenarios{grid-template-columns:minmax(0,1fr)}
+ .hero-title{font-size:2rem}
+ .hero-eyebrow{letter-spacing:.08em;padding:.5rem .7rem}
+ .arch-layer{padding:1rem}
+ .ach-card{padding:1rem}
+ .quick a{padding:.4rem}
+}
+#resources .section-label+p,#resources .section-title+p{color:#c9beba!important}
+#resources .res-link-name{color:#fff}
+#resources .res-tab:not(.active){color:#dfd6ce}
 </style>
+<noscript><style>.reveal,.hero-content>*{opacity:1;transform:none}#audio-toggle,.chooseSound{display:none}</style></noscript>
 </head>
 <body>
-
-<!-- ══ ASSESSMENT OVERLAY ══ -->
-<div id="assess-overlay">
-  <div class="ao-card" id="ao-card">
-
-    <!-- Step indicators -->
-    <div class="ao-steps">
-      <div class="ao-step-dot active" id="ao-dot-0"></div>
-      <div class="ao-step-dot" id="ao-dot-1"></div>
-    </div>
-
-    <!-- SCREEN 0: Welcome -->
-    <div id="ao-screen-0">
-      <div class="ao-welcome-icon">🎵</div>
-      <div class="ao-welcome-title">欢迎来到悦音智语</div>
-      <div class="ao-welcome-sub">在开始体验之前，请花 3 分钟完成一份简短的情绪自评<br>帮助我们了解你此刻的心理状态</div>
-      <div class="ao-notice">
-        <strong>⚠️ 温馨提示</strong><br>
-        本量表为专业心理筛查工具，仅用于近两周情绪状态评估，<strong>不作为疾病最终诊断依据</strong>，结果仅供参考。若情绪持续不适，请及时寻求专业心理 / 医疗帮助。
-      </div>
-      <div class="ao-btn-row">
-        <button class="ao-btn-primary" onclick="aoGoTo(1)">📋 开始填写情绪自评问卷</button>
-      </div>
-      <span class="ao-skip" onclick="aoSkip()">暂时跳过，直接进入网站</span>
-    </div>
-
-    <!-- SCREEN 1: Feishu form -->
-    <div id="ao-screen-1" style="display:none">
-      <div class="ao-section-label" id="ao-form-label">前测 · 情绪自评</div>
-      <div class="ao-section-title" id="ao-form-title">PHQ-9 + GAD-7 情绪状态自评</div>
-      <div class="ao-instr" id="ao-form-instr">请点击下方按钮，在新页面完成问卷填写并提交。<br>填写完毕后回到此页面，点击「已填写完成」进入网站。</div>
-
-      <div style="text-align:center;padding:1.5rem 0 1rem;">
-        <div style="font-size:3rem;margin-bottom:.8rem;" id="ao-form-icon">📋</div>
-        <div style="font-size:.85rem;color:rgba(255,255,255,0.55);line-height:1.9;margin-bottom:1.5rem;" id="ao-form-desc">
-          包含 <strong style="color:rgba(255,255,255,0.8)">PHQ-9 抑郁自评（9题）</strong><br>
-          和 <strong style="color:rgba(255,255,255,0.8)">GAD-7 焦虑自评（7题）</strong><br>
-          <span style="color:rgba(255,255,255,0.35)">约需 3 分钟 · 数据汇总至飞书后台</span>
-        </div>
-        <a href="https://my.feishu.cn/share/base/form/shrcnP0mokDA05OxnqfaPNuQQOb"
-           target="_blank"
-           id="ao-feishu-link"
-           onclick="aoMarkOpened()"
-           style="display:inline-flex;align-items:center;gap:.6rem;
-                  background:var(--crimson);color:white;
-                  font-size:.95rem;font-weight:700;
-                  padding:.85rem 2.2rem;border-radius:.6rem;
-                  text-decoration:none;
-                  box-shadow:0 4px 20px rgba(155,26,47,0.4);
-                  transition:background .2s,transform .15s;"
-           onmouseover="this.style.background='#C73A52';this.style.transform='translateY(-2px)'"
-           onmouseout="this.style.background='var(--crimson)';this.style.transform='none'">
-          🔗 <span id="ao-link-text">打开情绪自评问卷</span>
-        </a>
-        <div id="ao-opened-hint" style="display:none;margin-top:1rem;
-             font-size:.78rem;color:#4ADE80;letter-spacing:.04em;">
-          ✅ 已打开问卷 · 填写完成后点击下方按钮
-        </div>
-        <div id="ao-not-opened-hint" style="font-size:.72rem;color:rgba(255,255,255,0.22);margin-top:.7rem;">
-          将在新标签页打开 · 填写完毕后回到此页面
-        </div>
-      </div>
-
-      <div class="ao-btn-row">
-        <button class="ao-btn-secondary" onclick="aoGoTo(0)">← 返回</button>
-        <button class="ao-btn-primary" id="ao-done-btn" onclick="aoEnterSite()" style="opacity:.5;cursor:default;" disabled>
-          ✅ 已填写完成，进入网站
-        </button>
-      </div>
-      <span class="ao-skip" onclick="aoSkip()">暂时跳过，直接进入网站</span>
-    </div>
-
-  </div>
-</div>
-
-<!-- Post-test trigger button -->
-<button id="post-test-btn" onclick="aoStartPostTest()">📋 完成后测 · 再次填写</button>
 
 <!-- MOOD BUBBLE -->
 <div id="mood-bubble" style="display:none">
@@ -1360,19 +1104,19 @@ footer {
 <div id="audio-player" class="hidden">
   <div class="ap-header">
     <div class="ap-title">🎵 疗愈音乐</div>
-    <button class="ap-close" onclick="hideAudioPanel()" title="收起">✕</button>
+    <button class="ap-close" onclick="hideAudioPanel()" title="停止并收起">✕</button>
   </div>
   <div class="ap-track-name">
-    <span class="ap-track-icon" id="ap-icon">🌿</span>
-    <span id="ap-name">自然雨林音景</span>
+    <span class="ap-track-icon" id="ap-icon">🔔</span>
+    <span id="ap-name">西藏颂钵 · 432Hz</span>
   </div>
   <div class="ap-controls">
     <button class="ap-btn" onclick="prevTrack()" title="上一曲">⏮</button>
-    <button class="ap-btn play-btn" id="play-btn" onclick="togglePlay()">▶</button>
+    <button class="ap-btn play-btn" id="play-btn" aria-label="播放或停止" onclick="togglePlay()">▶</button>
     <button class="ap-btn" onclick="nextTrack()" title="下一曲">⏭</button>
     <div class="ap-volume">
       <span style="font-size:.8rem;color:rgba(255,255,255,0.35)">🔊</span>
-      <input type="range" id="vol-slider" min="0" max="1" step="0.01" value="0.45"
+      <input type="range" id="vol-slider" aria-label="音量" min="0" max="1" step="0.01" value="0.45"
         oninput="setVolume(this.value)">
     </div>
   </div>
@@ -1390,16 +1134,16 @@ footer {
 <nav>
   <div class="nav-brand">悦音智语</div>
   <ul class="nav-links">
-    <li><a href="javascript:void(0)" onclick="navScrollTo('about')">项目简介</a></li>
-    <li><a href="javascript:void(0)" onclick="navScrollTo('concept')">核心理念</a></li>
-    <li><a href="javascript:void(0)" onclick="navScrollTo('system')">智能体系统</a></li>
-    <li><a href="javascript:void(0)" onclick="navScrollTo('risk')">风险机制</a></li>
-    <li><a href="javascript:void(0)" onclick="navScrollTo('activities')">活动体系</a></li>
-    <li><a href="javascript:void(0)" onclick="navScrollTo('achievements')">成果荣誉</a></li>
-    <li><a href="javascript:void(0)" onclick="navScrollTo('ai-entry')">进入平台</a></li>
-    <li><a href="javascript:void(0)" onclick="navScrollTo('resources')" style="color:var(--crimson);font-weight:700;">📚 心理资源</a></li>
+    <li><a href="#about">项目简介</a></li>
+    <li><a href="#concept">核心理念</a></li>
+    <li><a href="#system">智能体系统</a></li>
+    <li><a href="#risk">风险机制</a></li>
+    <li><a href="#activities">活动体系</a></li>
+    <li><a href="#achievements">成果荣誉</a></li>
+    <li><a href="#ai-entry">进入平台</a></li>
+    <li><a href="#resources" style="color:var(--crimson);font-weight:700;">📚 心理资源</a></li>
   </ul>
-</nav>
+<div class="quick"><a href="#ai-entry">四个助手</a><a href="#get-help">找真人帮助</a></div></nav>
 
 <!-- HERO -->
 <section class="hero">
@@ -1409,28 +1153,37 @@ footer {
   <div class="hero-circle"></div>
   <div class="hero-circle"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow">高校思想政治工作精品案例</div>
+    <div class="hero-eyebrow">高校思想政治工作案例 · 心理育人</div>
     <h1 class="hero-title">
-      从"心理关怀"<br>到<span>"音乐疗愈"</span>
+      从“心理关怀”<br>到<span>“音乐疗愈”</span>
     </h1>
     <p class="hero-subtitle">AI 智能体融入高校心理健康教育实践探索</p>
-    <p class="hero-tagline">以美育润心 · 以音乐疗愈 · 以 AI 赋能</p>
+    <p class="hero-tagline">听一会儿音乐，聊聊心情，或者写下自己的两句歌词。</p>
     <div class="hero-cta-row">
-      <a href="javascript:void(0)" onclick="navScrollTo('ai-entry')" class="btn-primary">🎵 进入音乐疗愈伙伴</a>
-      <a href="javascript:void(0)" onclick="navScrollTo('about')" class="btn-outline">了解项目详情 →</a>
+<a href="https://cloud.fastgpt.cn/chat/share?shareId=jCY7EeQ8NZM1M9dfgCWJ2iVw" target="_blank" rel="noopener noreferrer" class="btn-primary">和音乐伙伴聊聊 ↗</a>
+<button type="button" class="btn-outline chooseSound" onclick="showMood()">按心情选音乐</button>
+<a href="#ai-entry" class="btn-outline">四个助手 ↓</a><a href="#about" class="btn-outline">了解项目 ↓</a>
     </div>
-  </div>
+<p class="access-note">问卷自愿，可以直接提问。对话将在 FastGPT 打开，内容可能被留存，请隐去个人信息。AI 不能代替医生或帮你呼救。<a href="#get-help">查看求助方式</a></p></div>
   <div class="hero-scroll">
     <div class="scroll-line"></div>
     <span>SCROLL</span>
   </div>
 </section>
+<aside id="get-help" aria-label="真人帮助" tabindex="-1">
+<p><strong>现在需要有人来帮忙？</strong> 在中国大陆，如已受伤或有紧迫危险，请立即拨打 <a href="tel:120">120 急救</a>，需要警方到场请拨 <a href="tel:110">110 报警</a>。尽快请信任的人陪同，不要等聊天回复。</p>
+<p><strong>24 小时心理热线：</strong>广州市心理危机干预热线 <a href="tel:02081899120">020-81899120</a> ｜ 全国心理援助热线 <a href="tel:12356">12356</a>。</p>
+<p><strong>校内心理咨询中心（具体值班及假期安排以电话或现场确认为准）：</strong><br>
+· <strong>海珠校区</strong>：田家炳大楼二楼心理咨询室（周一至周五 10:20–11:50、14:00–18:30）｜现场预约 / 电话 <a href="tel:02034114108">020-34114108</a> / <span style="white-space:nowrap">QQ 2992815527</span><br>
+· <strong>花都校区</strong>：实验楼 205、207（周一至周五 8:30–12:00、14:00–17:00）｜实验楼 205 现场预约 / 电话 <a href="tel:02036967712">020-36967712</a> / <span style="white-space:nowrap">QQ 3505585061</span></p>
+<p>也可以给所在学院辅导员发消息：“老师，我想预约心理咨询，请问我所在校区最新怎么预约？”</p>
+</aside>
 
 <!-- STATS -->
 <div class="stats-strip reveal">
   <div class="stat-item">
     <div class="stat-number">1159</div>
-    <div class="stat-label">有效问卷份数</div>
+    <div class="stat-label">网络行为调研问卷</div>
   </div>
   <div class="stat-item">
     <div class="stat-number">72+</div>
@@ -1438,7 +1191,7 @@ footer {
   </div>
   <div class="stat-item">
     <div class="stat-number">2000+</div>
-    <div class="stat-label">师生受益人次</div>
+    <div class="stat-label">师生参与人次</div>
   </div>
   <div class="stat-item">
     <div class="stat-number">30</div>
@@ -1450,7 +1203,7 @@ footer {
   </div>
   <div class="stat-item">
     <div class="stat-number">9</div>
-    <div class="stat-label">发表相关论文</div>
+    <div class="stat-label">相关文章与论文</div>
   </div>
 </div>
 
@@ -1501,7 +1254,7 @@ footer {
     <div class="concept-item">
       <div class="concept-icon">🤖</div>
       <div class="concept-name">AI ＋ 赋能</div>
-      <div class="concept-desc">基于 FastGPT 构建"悦音智语"智能体平台，实现 24 小时全时段可达的情绪支持，根据情绪状态智能推荐音乐与疗愈内容，将"一对多"分发升级为个性化深度服务体验。</div>
+      <div class="concept-desc">你可以先试听一段音景，再决定要不要与 AI 交流。对话在 FastGPT 打开。想创作时可以自己选择把哪一句话带到歌曲助手，不用转发聊天记录。</div>
     </div>
     <div class="concept-item">
       <div class="concept-icon">🤝</div>
@@ -1516,7 +1269,7 @@ footer {
   <div class="reveal">
     <div class="section-label">智能体系统架构</div>
     <h2 class="section-title">悦音智语 · 三层架构</h2>
-    <p class="section-body">FastGPT 商业版驱动，RAG 检索增强 · 语义匹配 · 引用溯源，覆盖四大应用场景，全程风险信号上报与隐私保护。</p>
+    <p class="section-body">下图为项目设计。当前网页提供音乐试听和四个 FastGPT 对话入口，部分能力仍需后台验证。请勿依赖网页通知老师或提供紧急救援。</p>
   </div>
   <div class="arch-layers reveal">
     <div class="arch-layer content">
@@ -1542,8 +1295,8 @@ footer {
       <div>
         <div class="arch-tags">
           <span class="arch-tag hl">工作流引擎（FastGPT）</span>
-          <span class="arch-tag hl">多用户管理（商业版）</span>
-          <span class="arch-tag hl">全院学生开放</span>
+          <span class="arch-tag hl">按场景分工</span>
+          <span class="arch-tag hl">公开分享链接</span>
           <span class="arch-tag">多轮对话管理</span>
           <span class="arch-tag">意图识别</span>
           <span class="arch-tag">情绪状态分析</span>
@@ -1553,7 +1306,7 @@ footer {
           <span class="arch-tag">QR 码入口</span>
         </div>
         <div style="margin-top:.8rem;font-size:.75rem;color:rgba(255,255,255,0.35);letter-spacing:.06em;">
-          对话链路：用户输入 → 情绪识别 → 内容检索 → 个性化推荐 → 引用溯源 → 后续推荐 → 风险判断
+          建议流程：输入 → 安全判断 → 日常对话或真人求助指引 → 按需提供资料
         </div>
       </div>
     </div>
@@ -1566,11 +1319,11 @@ footer {
           <span class="arch-tag hl">隐私与合规</span>
           <span class="arch-tag">低风险：疗愈推荐</span>
           <span class="arch-tag">中风险：提示建议</span>
-          <span class="arch-tag">高风险：人工接管</span>
-          <span class="arch-tag">匿名/邀请码访问</span>
+          <span class="arch-tag">紧急情况：现场求助</span>
+          <span class="arch-tag">减少身份信息输入</span>
           <span class="arch-tag">数据最小化</span>
-          <span class="arch-tag">全量审计日志</span>
-          <span class="arch-tag">本地化部署</span>
+          <span class="arch-tag">对话可能留存</span>
+          <span class="arch-tag">云端对话入口</span>
         </div>
       </div>
     </div>
@@ -1586,7 +1339,7 @@ footer {
       </div>
       <div class="scenario-card">
         <div class="scenario-icon">🎵</div>
-        <div class="scenario-title">处方式疗愈推荐</div>
+        <div class="scenario-title">自主选择音乐</div>
         <div class="scenario-items">情绪匹配音乐<br>三阶段资源包<br>个性化推荐</div>
       </div>
       <div class="scenario-card">
@@ -1607,12 +1360,12 @@ footer {
 <section id="risk">
   <div class="reveal">
     <div class="section-label">风险分级与转介机制</div>
-    <h2 class="section-title">三级风险响应<br>守护学生心理安全</h2>
-    <p class="section-body">AI 只做支持与导流，不做诊断与治疗。高风险强制人工接管，响应时效 ≤ 5 分钟，全程对话审计留存。</p>
+    <h2 class="section-title">遇到不同困扰<br>可以怎样求助</h2>
+    <p class="section-body">以下是求助建议，不能据此自行诊断。这里不保证实时人工响应，也不能确认老师已收到你的消息。</p>
   </div>
   <div class="risk-grid reveal">
     <div class="risk-card low">
-      <div class="risk-badge">🟢 低风险</div>
+      <div class="risk-badge">🟢 日常支持</div>
       <div class="risk-level-title">一般情绪困扰</div>
       <div class="risk-triggers">
         日常压力 · 轻度焦虑 · 情绪波动<br>
@@ -1626,10 +1379,10 @@ footer {
         <div class="risk-action-item"><div class="risk-num">3</div>推荐线下工作坊/课程参与</div>
         <div class="risk-action-item"><div class="risk-num">4</div>引用编号 ＋ 来源核验链接</div>
       </div>
-      <div class="risk-footer">✅ AI 全程自主处置 · 审计日志留存</div>
+      <div class="risk-footer">不想听音乐时，可以随时停止</div>
     </div>
     <div class="risk-card mid">
-      <div class="risk-badge">🟡 中风险</div>
+      <div class="risk-badge">🟡 持续困扰</div>
       <div class="risk-level-title">明显情绪低落</div>
       <div class="risk-triggers">
         "灰色地带" · 持续低落 · 人际困境<br>
@@ -1639,28 +1392,28 @@ footer {
       </div>
       <div class="risk-actions">
         <div class="risk-action-item"><div class="risk-num">1</div>情绪确认 ＋ 非评判性回应</div>
-        <div class="risk-action-item"><div class="risk-num">2</div>深度音乐疗愈资源推荐 ＋ 正念练习</div>
-        <div class="risk-action-item"><div class="risk-num">3</div>明确建议：联系辅导员/参加工作坊</div>
-        <div class="risk-action-item"><div class="risk-num">4</div>标注风险记录，自动推送辅导员日报</div>
+        <div class="risk-action-item"><div class="risk-num">2</div>请一位信任的人陪伴</div>
+        <div class="risk-action-item"><div class="risk-num">3</div>联系学校心理中心或专业人员</div>
+        <div class="risk-action-item"><div class="risk-num">4</div>需要心理支持可拨 020-81899120 或 12356</div>
       </div>
-      <div class="risk-footer">⚠️ AI 处置 ＋ 辅导员后台预警通知</div>
+      <div class="risk-footer">请主动联系老师，不要等系统转达</div>
     </div>
     <div class="risk-card high">
-      <div class="risk-badge">🔴 高风险</div>
+      <div class="risk-badge">🔴 紧迫危险</div>
       <div class="risk-level-title">危机信号</div>
       <div class="risk-triggers">
-        强制人工接管 · 即时响应<br>
+        立即联系现场帮助<br>
         • 出现自伤/自杀相关语义表达<br>
-        • "不想活了""消失"等高危词汇<br>
-        • 描述具体伤害计划或工具
+        • 当下已经采取伤害行动<br>
+        • 无法保障自己或他人的安全
       </div>
       <div class="risk-actions">
-        <div class="risk-action-item"><div class="risk-num">1</div>🚨 立即停止 AI 自动回复</div>
-        <div class="risk-action-item"><div class="risk-num">2</div>弹出强制提示窗：显示心理中心热线</div>
-        <div class="risk-action-item"><div class="risk-num">3</div>系统自动推送告警至辅导员＋心理中心</div>
-        <div class="risk-action-item"><div class="risk-num">4</div>全程对话存档 · 人工接管处置记录</div>
+        <div class="risk-action-item"><div class="risk-num">1</div>请先保障现场安全</div>
+        <div class="risk-action-item"><div class="risk-num">2</div>紧急医疗救助拨 <a href="tel:120">120</a></div>
+        <div class="risk-action-item"><div class="risk-num">3</div>需要警方到场拨 <a href="tel:110">110</a></div>
+        <div class="risk-action-item"><div class="risk-num">4</div>请可信任的人陪伴，告知接线员位置</div>
       </div>
-      <div class="risk-footer">🚨 强制人工接管 · AI 完全退出响应</div>
+      <div class="risk-footer">请勿等待 AI 或后台人员回复</div>
     </div>
   </div>
 </section>
@@ -1669,7 +1422,7 @@ footer {
 <section id="activities">
   <div class="reveal">
     <div class="section-label">2025 年度活动体系</div>
-    <h2 class="section-title">7 场活动 · 244 人次参与</h2>
+    <h2 class="section-title">七项往期活动回顾</h2>
     <p class="section-body">技能提升类与疗愈体验类双轨并行，形成从情绪觉察到主动创作的完整育人链路。</p>
   </div>
   <div class="act-grid reveal">
@@ -1728,7 +1481,7 @@ footer {
 <section id="timeline">
   <div class="reveal">
     <div class="section-label">项目发展历程</div>
-    <h2 class="section-title">三年迭代<br>从立项到精品项目</h2>
+    <h2 class="section-title">三年迭代<br>从团队组建到案例实践</h2>
   </div>
   <div class="timeline reveal">
     <div class="tl-item">
@@ -1753,13 +1506,13 @@ footer {
       <div class="tl-dot"></div>
       <div class="tl-year">2024—2025 · 总体目标</div>
       <div class="tl-title">AI 音乐疗愈平台上线，课程体系落地</div>
-      <div class="tl-body">"悦音智语" AI 智能体平台完成搭建并稳定运行，涵盖知识库构建、工作流调试、风险预警和对话日志监控全链路，支持情绪识别、疗愈推荐和引导式对话四项核心功能，师生骨干梯队成型。</div>
+      <div class="tl-body">“悦音智语”将音乐体验、引导式对话和创作练习结合，探索与课程、工作坊的衔接。</div>
     </div>
     <div class="tl-item">
       <div class="tl-dot"></div>
-      <div class="tl-year">2025 · 精品项目</div>
-      <div class="tl-title">凝练成果，打造广东省思政精品项目</div>
-      <div class="tl-body">获广东省高校思想政治工作优秀案例奖、"新师范"建设优秀案例等省级荣誉 5 项，发表相关论文 9 篇，获省级及校院级科研课题 8 项，形成可向同类高校展示和迁移的推广方案。</div>
+      <div class="tl-year">2025 · 项目总结</div>
+      <div class="tl-title">梳理课程、活动与研究成果</div>
+      <div class="tl-body">获广东省高校思想政治工作优秀案例奖、"新师范"建设优秀案例等省级荣誉 5 项，相关文章与论文 9 篇，获省级及校院级科研课题 8 项，形成可向同类高校展示和迁移的推广方案。</div>
     </div>
   </div>
 </section>
@@ -1768,8 +1521,8 @@ footer {
 <section id="achievements">
   <div class="reveal">
     <div class="section-label">成果与荣誉</div>
-    <h2 class="section-title">有平台 · 有数据 · 有荣誉</h2>
-    <p class="section-body">区别于停留在方案和设想层面的申报材料，本案例具有"有平台可用、有数据可查、有荣誉可证"的鲜明特征。</p>
+    <h2 class="section-title">实践记录与研究成果</h2>
+    <p class="section-body">以下为项目历史资料。调研问卷、活动参与人次与平台使用量分别统计，不能据此推断个人体验效果。</p>
   </div>
   <div class="ach-grid reveal">
     <div class="ach-card">
@@ -1810,7 +1563,7 @@ footer {
     <div class="ach-card">
       <div class="ach-icon-box">📄</div>
       <div>
-        <div class="ach-text-title">9 篇相关论文</div>
+        <div class="ach-text-title">9 篇相关文章与论文</div>
         <div class="ach-text-sub">期刊 4 篇、全国性会议论文 4 篇、报刊 1 篇，涵盖音乐师范生心理育人、AI 心理育人模式等方向</div>
       </div>
     </div>
@@ -1852,10 +1605,10 @@ footer {
       <div class="support-col-head">⚙️ 技术支撑</div>
       <div class="support-items">
         <div class="support-item">"悦音智语"智能体（FastGPT）</div>
-        <div class="support-item">AI 情绪识别系统</div>
-        <div class="support-item">心理干预与追踪</div>
-        <div class="support-item">DeepSeek/豆包等底层大模型</div>
-        <div class="support-item">风险预警与对话日志看板</div>
+        <div class="support-item">自主选择心情</div>
+        <div class="support-item">真人求助指引</div>
+        <div class="support-item">对话模型以实际配置为准</div>
+        <div class="support-item">分级求助说明</div>
       </div>
     </div>
     <div class="support-col">
@@ -1884,9 +1637,9 @@ footer {
 <!-- AI ENTRY -->
 <section id="ai-entry">
   <div class="section-label" style="position:relative;z-index:1;">立即体验</div>
-  <h2 class="section-title reveal" style="position:relative;z-index:1;">四大 AI 助手<br>随时为你服务</h2>
+  <h2 class="section-title reveal" style="position:relative;z-index:1;">四个 AI 助手<br>按需要选择</h2>
   <p class="section-body reveal" style="position:relative;z-index:1;">
-    所有助手均无需注册，点击即可直接对话。点击右下角 <strong style="color:var(--gold-light);">蓝色气泡按钮</strong> 可随时唤出音乐疗愈伙伴。
+点击后前往 FastGPT，部分助手会展示表单。建议使用虚构或模糊处理的情境，不上传学生名单、量表、私人对话或证件。
   </p>
 
   <div class="ai-entry-cards reveal">
@@ -1895,38 +1648,38 @@ footer {
       <div class="ai-entry-card-badge">核心</div>
       <div class="ai-entry-card-icon">🎵</div>
       <div class="ai-entry-card-title">音乐疗愈学习伙伴</div>
-      <div class="ai-entry-card-sub">根据情绪状态智能推荐音乐，三阶段疗愈资源，24 小时陪伴支持，分级响应风险预警</div>
-      <a href="https://cloud.fastgpt.cn/chat/share?shareId=jCY7EeQ8NZM1M9dfgCWJ2iVw" target="_blank" class="ai-entry-card-btn">立即对话 →</a>
+      <div class="ai-entry-card-sub">不填问卷也可以提问。试着说“我想先被听见，暂时不用给建议”。</div>
+      <a href="https://cloud.fastgpt.cn/chat/share?shareId=jCY7EeQ8NZM1M9dfgCWJ2iVw" target="_blank" rel="noopener noreferrer" class="ai-entry-card-btn">打开助手 ↗</a>
     </div>
 
     <div class="ai-entry-card">
       <div class="ai-entry-card-badge">学工</div>
       <div class="ai-entry-card-icon">🎓</div>
       <div class="ai-entry-card-title">二师小导</div>
-      <div class="ai-entry-card-sub">数字辅导员，解答学生事务、政策咨询、校园生活等各类问题，随时提供专业引导</div>
-      <a href="https://cloud.fastgpt.cn/chat/share?shareId=kySYu8gpb20PsEBNvzWZim17" target="_blank" class="ai-entry-card-btn">立即对话 →</a>
+      <div class="ai-entry-card-sub">咨询奖助、请假和校园事务。具体时间与资格以适用的最新通知为准。</div>
+      <a href="https://cloud.fastgpt.cn/chat/share?shareId=kySYu8gpb20PsEBNvzWZim17" target="_blank" rel="noopener noreferrer" class="ai-entry-card-btn">打开助手 ↗</a>
     </div>
 
     <div class="ai-entry-card">
       <div class="ai-entry-card-badge">创作</div>
       <div class="ai-entry-card-icon">🎼</div>
       <div class="ai-entry-card-title">歌曲创作助手</div>
-      <div class="ai-entry-card-sub">AI 辅助歌词创作与旋律构思，将情绪转化为音乐作品，激发音乐创造力</div>
-      <a href="https://cloud.fastgpt.cn/chat/share?shareId=rUXYXw1yiLkDb3VYxB8ZEIxR" target="_blank" class="ai-entry-card-btn">立即对话 →</a>
+      <div class="ai-entry-card-sub">只填歌曲主题也能开始。试试“雨后的操场，写两句原创歌词”。</div>
+      <a href="https://cloud.fastgpt.cn/chat/share?shareId=rUXYXw1yiLkDb3VYxB8ZEIxR" target="_blank" rel="noopener noreferrer" class="ai-entry-card-btn">打开助手 ↗</a>
     </div>
 
     <div class="ai-entry-card">
       <div class="ai-entry-card-badge">AI 赋能</div>
       <div class="ai-entry-card-icon">🤖</div>
       <div class="ai-entry-card-title">AI 赋能教学设计助手</div>
-      <div class="ai-entry-card-sub">以 AI 工具辅助教学设计全流程，生成教案框架、活动方案与评价量规，提升教学效能</div>
-      <a href="https://cloud.fastgpt.cn/chat/share?shareId=bQPWeeldjQGrzFMTXTlom4Af" target="_blank" class="ai-entry-card-btn">立即对话 →</a>
+      <div class="ai-entry-card-sub">输入学段、学科和时长，试着设计五分钟课堂活动。不要上传学生资料。</div>
+      <a href="https://cloud.fastgpt.cn/chat/share?shareId=bQPWeeldjQGrzFMTXTlom4Af" target="_blank" rel="noopener noreferrer" class="ai-entry-card-btn">打开助手 ↗</a>
     </div>
 
   </div>
 
   <div class="ai-bubble-hint reveal">
-    <span>💡 页面右下角蓝色闪电图标 · 点击随时唤出音乐疗愈学习伙伴</span>
+<span>需要真人支持？<a style="color:inherit;text-decoration:underline" href="#get-help">查看求助方式</a>　·　<a style="color:inherit;text-decoration:underline" href="start.html">体验放松、表达和创造</a></span>
   </div>
 </section>
 
@@ -1935,141 +1688,30 @@ footer {
 
   <!-- Section header -->
   <div class="reveal" style="text-align:center;margin-bottom:3.5rem;">
-    <div class="section-label" style="color:var(--gold);">心理健康资源库</div>
-    <h2 class="section-title" style="color:var(--white);">量表 · 书籍 · 资料<br>专业资源，开放共享</h2>
+    <div class="section-label" style="color:var(--gold);">心理健康学习资源</div>
+    <h2 class="section-title" style="color:var(--white);">体验 · 书籍 · 资料<br>专业资源，开放共享</h2>
     <p style="font-size:.9rem;color:rgba(255,255,255,0.45);max-width:600px;margin:1rem auto 0;line-height:1.8;">
-      以下资源均来自权威机构及临床心理学领域，供自我了解与学习参考。<br>
-      <strong style="color:rgba(255,255,255,0.6);">量表结果不构成临床诊断，如有需要请及时寻求专业心理援助。</strong>
+以下为学习资料及第三方链接，使用前请查看对方的数据说明。无需提交自评结果。<br>
+      <strong style="color:rgba(255,255,255,0.6);">音乐体验不用于诊断，也不需要提交个人信息。</strong>
     </p>
   </div>
 
   <!-- Tab switcher -->
   <div class="res-tabs reveal">
-    <button class="res-tab active" id="rtab-0" onclick="switchResTab(0)">📋 心理测量量表</button>
+    <button class="res-tab active" id="rtab-0" onclick="switchResTab(0)">📋 日常体验</button>
     <button class="res-tab" id="rtab-1" onclick="switchResTab(1)">📖 书籍推荐</button>
     <button class="res-tab" id="rtab-2" onclick="switchResTab(2)">🔗 资料与链接</button>
   </div>
 
-  <!-- Panel 0: Scales -->
-  <div class="res-panel active" id="rpanel-0">
-    <div class="res-grid">
-
-      <div class="res-card scale-card">
-        <div class="res-card-top">
-          <div class="res-badge">抑郁筛查</div>
-          <div class="res-card-title">PHQ-9 患者健康问卷</div>
-          <div class="res-card-eng">Patient Health Questionnaire-9</div>
-        </div>
-        <div class="res-card-body">
-          国际通用抑郁筛查工具，基于 DSM-5 诊断标准编制，9 个条目，完成约 2 分钟。已在全球数百项研究中验证，信度（Cronbach α=0.857）与效度均优秀。
-        </div>
-        <div class="res-score-guide">
-          <div class="res-score-item s0">0–4<small>无抑郁</small></div>
-          <div class="res-score-item s1">5–9<small>轻度</small></div>
-          <div class="res-score-item s2">10–14<small>中度</small></div>
-          <div class="res-score-item s3">15–27<small>重度</small></div>
-        </div>
-        <div class="res-card-meta">来源：Spitzer et al., 1999 · Pfizer Inc. 免费授权使用</div>
-        <a href="https://www.xmcs.cn/x/phq9" target="_blank" class="res-btn">查看量表 →</a>
-      </div>
-
-      <div class="res-card scale-card">
-        <div class="res-card-top">
-          <div class="res-badge" style="background:rgba(245,158,11,0.15);color:#F59E0B;border-color:rgba(245,158,11,0.3);">焦虑筛查</div>
-          <div class="res-card-title">GAD-7 广泛性焦虑量表</div>
-          <div class="res-card-eng">Generalized Anxiety Disorder-7</div>
-        </div>
-        <div class="res-card-body">
-          由 Spitzer 等人 2006 年编制，7 个条目，用于焦虑障碍的快速筛查与严重程度评估。切点值为 10 分时灵敏度 89%、特异度 82%，中文版信效度良好。
-        </div>
-        <div class="res-score-guide">
-          <div class="res-score-item s0">0–4<small>正常</small></div>
-          <div class="res-score-item s1">5–9<small>轻度</small></div>
-          <div class="res-score-item s2">10–14<small>中度</small></div>
-          <div class="res-score-item s3">15–21<small>重度</small></div>
-        </div>
-        <div class="res-card-meta">来源：Spitzer et al., 2006 · Pfizer Inc. 免费授权使用</div>
-        <a href="https://minke8.cn/jl5.html" target="_blank" class="res-btn">查看量表 →</a>
-      </div>
-
-      <div class="res-card scale-card">
-        <div class="res-card-top">
-          <div class="res-badge" style="background:rgba(90,122,106,0.2);color:#5A7A6A;border-color:rgba(90,122,106,0.4);">压力评估</div>
-          <div class="res-card-title">DASS-21 抑郁焦虑压力量表</div>
-          <div class="res-card-eng">Depression Anxiety Stress Scales-21</div>
-        </div>
-        <div class="res-card-body">
-          澳大利亚新南威尔士大学开发，同时测量抑郁、焦虑与压力三个维度，共 21 题。基于心理障碍的维度概念，适合大学生群体心理健康筛查，已被广泛用于高校研究。
-        </div>
-        <div class="res-score-guide">
-          <div class="res-score-item s0">正常<small>低分段</small></div>
-          <div class="res-score-item s1">轻度<small>中低分</small></div>
-          <div class="res-score-item s2">中度<small>中高分</small></div>
-          <div class="res-score-item s3">严重<small>高分段</small></div>
-        </div>
-        <div class="res-card-meta">来源：Lovibond & Lovibond, 1995 · 免费公开使用</div>
-        <a href="https://www.xmcs.cn/x/dass" target="_blank" class="res-btn">查看量表 →</a>
-      </div>
-
-      <div class="res-card scale-card">
-        <div class="res-card-top">
-          <div class="res-badge" style="background:rgba(74,110,140,0.2);color:#4A6E8C;border-color:rgba(74,110,140,0.3);">睡眠评估</div>
-          <div class="res-card-title">AIS 阿森斯失眠量表</div>
-          <div class="res-card-eng">Athens Insomnia Scale</div>
-        </div>
-        <div class="res-card-body">
-          国际医学界公认的失眠评价标准量表，8 个条目，评估近 1 个月的睡眠状况。建议临界分数为 6 分，90% 的病例能正确区分失眠患者与正常人，适合日常睡眠健康自查。
-        </div>
-        <div class="res-score-guide">
-          <div class="res-score-item s0">0–5<small>无失眠</small></div>
-          <div class="res-score-item s2">6–9<small>疑似失眠</small></div>
-          <div class="res-score-item s3">≥10<small>失眠</small></div>
-        </div>
-        <div class="res-card-meta">来源：Soldatos et al., 2000 · 俄亥俄州立大学医学院</div>
-        <a href="https://www.xmcs.cn/x/ais" target="_blank" class="res-btn">查看量表 →</a>
-      </div>
-
-      <div class="res-card scale-card">
-        <div class="res-card-top">
-          <div class="res-badge" style="background:rgba(168,85,247,0.15);color:#A855F7;border-color:rgba(168,85,247,0.3);">综合评估</div>
-          <div class="res-card-title">SCL-90 症状自评量表</div>
-          <div class="res-card-eng">Symptom Checklist-90</div>
-        </div>
-        <div class="res-card-body">
-          心理测量领域使用最广泛的综合性症状量表，90 个条目，涵盖躯体化、强迫、人际敏感、抑郁、焦虑、敌对、恐怖、偏执、精神病性 9 个维度。适合全面了解心理健康状态。
-        </div>
-        <div class="res-score-guide">
-          <div class="res-score-item s0">均分&lt;1<small>正常范围</small></div>
-          <div class="res-score-item s2">均分1-2<small>需关注</small></div>
-          <div class="res-score-item s3">均分&gt;2<small>建议就诊</small></div>
-        </div>
-        <div class="res-card-meta">来源：Derogatis et al., 1973 · 临床研究标准工具</div>
-        <a href="https://www.xmcs.cn/x/scl90" target="_blank" class="res-btn">查看量表 →</a>
-      </div>
-
-      <div class="res-card scale-card" style="border-color:rgba(201,168,76,0.2);background:rgba(201,168,76,0.04);">
-        <div class="res-card-top">
-          <div class="res-badge" style="background:rgba(201,168,76,0.15);color:var(--gold);border-color:rgba(201,168,76,0.3);">音乐疗愈</div>
-          <div class="res-card-title">情绪调节量表 · ERQ</div>
-          <div class="res-card-eng">Emotion Regulation Questionnaire</div>
-        </div>
-        <div class="res-card-body">
-          由 Gross & John 于 2003 年编制，专门测量两种情绪调节策略：认知重评（Cognitive Reappraisal）与表达抑制（Expressive Suppression），适合评估音乐疗愈前后的情绪调节能力变化。
-        </div>
-        <div class="res-score-guide">
-          <div class="res-score-item s0">认知重评<small>重塑诠释</small></div>
-          <div class="res-score-item s1">表达抑制<small>压制情绪</small></div>
-        </div>
-        <div class="res-card-meta">来源：Gross & John, 2003 · Journal of Personality and Social Psychology</div>
-        <a href="https://www.xinlixue.cn/web/xinliliangbiao/jiankangliangbiao/2020-03-07/834.html" target="_blank" class="res-btn">了解更多 →</a>
-      </div>
-
-    </div>
-    <div class="res-disclaimer">
-      ⚠️ 以上量表均为自评工具，结果仅供参考，不构成临床诊断。如量表得分偏高或持续困扰，请及时联系辅导员或前往心理健康中心寻求专业帮助。
-    </div>
-  </div>
-
+<div class="res-panel active" id="rpanel-0">
+<div class="res-grid">
+<article class="res-card"><h3 class="res-card-title">放松 · 听一个声音</h3><p class="res-card-body">用舒服的音量听半分钟。留意一种声音什么时候出现、什么时候变轻。不舒服就停止。</p><button class="btn-primary" onclick="showAudioPanel()">打开音景列表</button></article>
+<article class="res-card"><h3 class="res-card-title">表达 · 完成一句话</h3><p class="res-card-body">如果今天是一种声音，它听起来像……你可以自己想一想，也可以请伙伴先听你说。</p><a class="btn-primary" href="start.html#choose">看看开场句</a></article>
+<article class="res-card"><h3 class="res-card-title">创造 · 自己选下一句</h3><p class="res-card-body">给一处校园风景配一句歌词，下一句写自己期待的变化。想到线下试试？可向辅导员了解近期的工作坊安排。</p><a class="btn-primary" href="start.html#choose">一起写两句</a></article>
+</div>
+<div class="self-check"><p>刚才的体验对你有帮助吗？仅在本页显示，刷新后清空。</p>
+<button type="button">有一点</button><button type="button">没什么变化</button><button type="button">感觉更不舒服</button><p role="status" id="response"></p></div>
+</div>
   <!-- Panel 1: Books -->
   <div class="res-panel" id="rpanel-1">
     <div class="res-grid">
@@ -2161,21 +1803,21 @@ footer {
 
       <div class="res-link-section">
         <div class="res-link-section-title">🏛 权威机构</div>
-        <a class="res-link-card" href="https://www.nimh.nih.gov/health/topics/mental-health" target="_blank">
+        <a class="res-link-card" href="https://www.nimh.nih.gov/health/topics/mental-health" target="_blank" rel="noopener noreferrer">
           <div class="res-link-icon">🇺🇸</div>
           <div>
             <div class="res-link-name">美国国家心理健康研究所 NIMH</div>
             <div class="res-link-desc">全球权威心理健康研究机构，提供大量免费科普与测评资源</div>
           </div>
         </a>
-        <a class="res-link-card" href="https://www.who.int/zh/news-room/fact-sheets/detail/mental-health-strengthening-our-response" target="_blank">
+        <a class="res-link-card" href="https://www.who.int/zh/news-room/fact-sheets/detail/mental-health-strengthening-our-response" target="_blank" rel="noopener noreferrer">
           <div class="res-link-icon">🌍</div>
           <div>
             <div class="res-link-name">世界卫生组织 · 心理健康专区</div>
             <div class="res-link-desc">WHO 官方心理健康事实清单与全球心理健康行动计划</div>
           </div>
         </a>
-        <a class="res-link-card" href="http://www.nhc.gov.cn/jkj/s5888/new_list.shtml" target="_blank">
+        <a class="res-link-card" href="http://www.nhc.gov.cn/jkj/s5888/new_list.shtml" target="_blank" rel="noopener noreferrer">
           <div class="res-link-icon">🇨🇳</div>
           <div>
             <div class="res-link-name">国家卫生健康委员会 · 心理健康</div>
@@ -2185,47 +1827,22 @@ footer {
       </div>
 
       <div class="res-link-section">
-        <div class="res-link-section-title">📊 量表工具</div>
-        <a class="res-link-card" href="https://mengte.online/medical_scales" target="_blank">
-          <div class="res-link-icon">📋</div>
-          <div>
-            <div class="res-link-name">梦特医数通 · 心理量表库</div>
-            <div class="res-link-desc">PHQ-9、GAD-7、DASS-21 等量表中文详解与评分说明</div>
-          </div>
-        </a>
-        <a class="res-link-card" href="https://www.xmcs.cn/x/scl90" target="_blank">
-          <div class="res-link-icon">🔬</div>
-          <div>
-            <div class="res-link-name">心理测试综合平台</div>
-            <div class="res-link-desc">SCL-90、MMPI、艾森克等专业量表在线测评</div>
-          </div>
-        </a>
-        <a class="res-link-card" href="https://m.psyctest.cn" target="_blank">
-          <div class="res-link-icon">🧪</div>
-          <div>
-            <div class="res-link-name">PsyToolkit（国际量表库）</div>
-            <div class="res-link-desc">免费国际心理学测量工具平台，收录数百个量表</div>
-          </div>
-        </a>
-      </div>
-
-      <div class="res-link-section">
         <div class="res-link-section-title">🎧 音乐疗愈</div>
-        <a class="res-link-card" href="https://www.musictherapy.org" target="_blank">
+        <a class="res-link-card" href="https://www.musictherapy.org" target="_blank" rel="noopener noreferrer">
           <div class="res-link-icon">🎵</div>
           <div>
             <div class="res-link-name">美国音乐治疗协会 AMTA</div>
             <div class="res-link-desc">音乐治疗专业研究、临床案例与循证依据资源</div>
           </div>
         </a>
-        <a class="res-link-card" href="https://www.wfmt.info" target="_blank">
+        <a class="res-link-card" href="https://www.wfmt.info" target="_blank" rel="noopener noreferrer">
           <div class="res-link-icon">🌐</div>
           <div>
             <div class="res-link-name">世界音乐治疗联合会 WFMT</div>
             <div class="res-link-desc">全球音乐治疗组织，提供国际学术资源与研究进展</div>
           </div>
         </a>
-        <a class="res-link-card" href="https://cloud.fastgpt.cn/chat/share?shareId=jCY7EeQ8NZM1M9dfgCWJ2iVw" target="_blank">
+        <a class="res-link-card" href="https://cloud.fastgpt.cn/chat/share?shareId=jCY7EeQ8NZM1M9dfgCWJ2iVw" target="_blank" rel="noopener noreferrer">
           <div class="res-link-icon">🤖</div>
           <div>
             <div class="res-link-name">悦音智语 · 音乐疗愈伙伴</div>
@@ -2236,27 +1853,12 @@ footer {
 
       <div class="res-link-section">
         <div class="res-link-section-title">🆘 危机援助</div>
-        <a class="res-link-card" href="tel:400-161-9995" style="border-color:rgba(239,68,68,0.3);">
-          <div class="res-link-icon">📞</div>
-          <div>
-            <div class="res-link-name" style="color:#EF4444;">北京心理危机研究与干预中心</div>
-            <div class="res-link-desc">全国心理援助热线：<strong>010-82951332</strong></div>
-          </div>
-        </a>
-        <a class="res-link-card" href="tel:400-161-9995" style="border-color:rgba(239,68,68,0.3);">
-          <div class="res-link-icon">🆘</div>
-          <div>
-            <div class="res-link-name" style="color:#EF4444;">全国心理援助热线</div>
-            <div class="res-link-desc"><strong>400-161-9995</strong> · 24小时免费 · 保密服务</div>
-          </div>
-        </a>
-        <a class="res-link-card" href="tel:400-820-1200" style="border-color:rgba(239,68,68,0.3);">
-          <div class="res-link-icon">💬</div>
-          <div>
-            <div class="res-link-name" style="color:#EF4444;">希望24热线</div>
-            <div class="res-link-desc"><strong>400-820-1200</strong> · 情感危机与自杀预防</div>
-          </div>
-        </a>
+<a class="res-link-card" href="tel:02081899120"><div class="res-link-name">广州 24 小时心理危机干预 · 020-81899120</div></a>
+<a class="res-link-card" href="tel:12356"><div class="res-link-name">中国大陆心理援助 · 12356</div></a>
+<a class="res-link-card" href="tel:02034114108"><div><div class="res-link-name">海珠校区心理咨询中心 · 020-34114108</div><div class="res-link-desc">田家炳二楼 · QQ 2992815527</div></div></a>
+<a class="res-link-card" href="tel:02036967712"><div><div class="res-link-name">花都校区心理咨询中心 · 020-36967712</div><div class="res-link-desc">实验楼205/207 · QQ 3505585061</div></div></a>
+<a class="res-link-card" href="tel:120"><div class="res-link-name">医疗急救 · 120</div></a>
+<a class="res-link-card" href="tel:110"><div class="res-link-name">报警求助 · 110</div></a>
       </div>
 
     </div>
@@ -2268,157 +1870,19 @@ footer {
 <footer>
   <div>
     <div class="footer-brand">悦音智语 · AI 智能体融入高校心理健康教育</div>
-    <div class="footer-sub">广东第二师范学院音乐学院 · 2023—2025 年度高校思想政治工作案例</div>
+    <div class="footer-sub">广东第二师范学院 · 2026 年度高校思想政治工作案例（教思政厅函〔2026〕27 号）</div>
   </div>
   <div class="footer-links">
-    <a href="javascript:void(0)" onclick="navScrollTo('about')">项目简介</a>
-    <a href="javascript:void(0)" onclick="navScrollTo('system')">系统架构</a>
-    <a href="javascript:void(0)" onclick="navScrollTo('activities')">活动体系</a>
-    <a href="javascript:void(0)" onclick="navScrollTo('ai-entry')">进入平台</a>
-    <a href="javascript:void(0)" onclick="navScrollTo('resources')">心理资源</a>
+    <a href="#about">项目简介</a>
+    <a href="#system">系统架构</a>
+    <a href="#activities">活动体系</a>
+    <a href="#ai-entry">进入平台</a>
+    <a href="#resources">心理资源</a>
   </div>
 </footer>
 
 
 <script>
-/* ══════════════════════════════════════
-   ASSESSMENT ENGINE  飞书问卷版
-   前测 / 后测  ·  数据汇总至飞书多维表格
-══════════════════════════════════════ */
-
-const FEISHU_FORM = 'https://my.feishu.cn/share/base/form/shrcnP0mokDA05OxnqfaPNuQQOb';
-let aoFormOpened = false;
-
-/* ── Step 指示点 ── */
-function aoUpdateDots(step) {
-  [0, 1].forEach(i => {
-    const dot = document.getElementById('ao-dot-' + i);
-    if (!dot) return;
-    dot.classList.remove('active', 'done');
-    if (i < step) dot.classList.add('done');
-    else if (i === step) dot.classList.add('active');
-  });
-}
-
-/* ── 切换屏幕 ── */
-function aoGoTo(screen) {
-  [0, 1].forEach(i => {
-    const el = document.getElementById('ao-screen-' + i);
-    if (el) el.style.display = i === screen ? 'block' : 'none';
-  });
-  aoUpdateDots(screen);
-  const overlay = document.getElementById('assess-overlay');
-  if (overlay) overlay.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-/* ── 用户点击了问卷链接 → 解锁完成按钮 ── */
-function aoMarkOpened() {
-  aoFormOpened = true;
-  // 显示已打开提示
-  const hint = document.getElementById('ao-opened-hint');
-  const notHint = document.getElementById('ao-not-opened-hint');
-  if (hint) hint.style.display = 'block';
-  if (notHint) notHint.style.display = 'none';
-  // 解锁完成按钮
-  const btn = document.getElementById('ao-done-btn');
-  if (btn) {
-    btn.style.opacity = '1';
-    btn.style.cursor = 'pointer';
-    btn.disabled = false;
-  }
-}
-
-/* ── 进入网站 ── */
-function aoEnterSite() {
-  localStorage.setItem('yuyin_pre', JSON.stringify({ time: Date.now() }));
-  document.getElementById('assess-overlay').classList.add('hidden');
-  document.body.style.overflow = '';
-  // 3分钟后显示后测按钮
-  setTimeout(() => {
-    const btn = document.getElementById('post-test-btn');
-    if (btn) btn.classList.add('visible');
-  }, 3 * 60 * 1000);
-}
-
-/* ── 跳过 ── */
-function aoSkip() {
-  localStorage.setItem('yuyin_skipped', Date.now().toString());
-  document.getElementById('assess-overlay').classList.add('hidden');
-  document.body.style.overflow = '';
-}
-
-/* ── 后测：重新打开弹窗 ── */
-function aoStartPostTest() {
-  aoFormOpened = false;
-  // 更新为后测标题
-  const label = document.getElementById('ao-form-label');
-  const title = document.getElementById('ao-form-title');
-  const instr = document.getElementById('ao-form-instr');
-  const icon  = document.getElementById('ao-form-icon');
-  const desc  = document.getElementById('ao-form-desc');
-  const linkEl = document.getElementById('ao-feishu-link');
-  const linkTxt = document.getElementById('ao-link-text');
-  const doneBtn = document.getElementById('ao-done-btn');
-  const hint    = document.getElementById('ao-opened-hint');
-  const notHint = document.getElementById('ao-not-opened-hint');
-
-  if (label)   label.textContent = '后测 · 体验后情绪自评';
-  if (title)   title.textContent = 'PHQ-9 + GAD-7 后测（音乐疗愈体验后）';
-  if (instr)   instr.textContent = '完成体验后，再次填写同一问卷。填写完毕回到此页面点击「已填写完成」。';
-  if (icon)    icon.textContent = '🎵';
-  if (desc)    desc.innerHTML = '这是您的 <strong style="color:rgba(255,255,255,0.8)">后测问卷</strong>，与前测相同的量表<br>帮助我们对比音乐疗愈前后的情绪变化<br><span style="color:rgba(255,255,255,0.35)">约需 3 分钟 · 数据汇总至飞书后台</span>';
-  if (linkTxt) linkTxt.textContent = '打开后测问卷';
-  if (hint)    hint.style.display = 'none';
-  if (notHint) notHint.style.display = 'block';
-  // 重置完成按钮为锁定
-  if (doneBtn) { doneBtn.style.opacity = '0.5'; doneBtn.style.cursor = 'default'; doneBtn.disabled = true; }
-  // 更新欢迎页文字
-  const welcomeTitle = document.querySelector('#ao-screen-0 .ao-welcome-title');
-  const welcomeSub   = document.querySelector('#ao-screen-0 .ao-welcome-sub');
-  if (welcomeTitle) welcomeTitle.textContent = '完成体验了吗？进行后测';
-  if (welcomeSub)   welcomeSub.innerHTML = '请再花 3 分钟完成同一份情绪自评<br>我们将统计音乐疗愈前后的情绪变化';
-
-  document.getElementById('assess-overlay').classList.remove('hidden');
-  document.body.style.overflow = 'hidden';
-  aoGoTo(0);
-  document.getElementById('post-test-btn').classList.remove('visible');
-}
-
-/* ── 页面加载：判断是否弹出 ── */
-(function () {
-  const pre     = localStorage.getItem('yuyin_pre');
-  const skipped = localStorage.getItem('yuyin_skipped');
-  const now     = Date.now();
-  const ONE_DAY = 24 * 60 * 60 * 1000;
-
-  if (pre && (now - JSON.parse(pre).time) < ONE_DAY) {
-    // 今天已做前测 → 不弹，5秒后显示后测按钮
-    document.getElementById('assess-overlay').classList.add('hidden');
-    setTimeout(() => {
-      const btn = document.getElementById('post-test-btn');
-      if (btn) btn.classList.add('visible');
-    }, 5000);
-    return;
-  }
-  if (skipped && (now - parseInt(skipped)) < ONE_DAY) {
-    // 今天跳过过 → 不弹
-    document.getElementById('assess-overlay').classList.add('hidden');
-    return;
-  }
-  // 正常弹出前测
-  document.body.style.overflow = 'hidden';
-  aoGoTo(0);
-})();
-
-
-/* ── Page scripts ── */
-function navScrollTo(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const top = el.getBoundingClientRect().top + window.pageYOffset - 64;
-  window.scrollTo({ top, behavior: 'smooth' });
-}
-
 function switchResTab(idx) {
   [0,1,2].forEach(i => {
     document.getElementById('rtab-'+i).classList.toggle('active', i===idx);
@@ -2427,6 +1891,7 @@ function switchResTab(idx) {
 }
 
 // Scroll reveal
+if ("IntersectionObserver" in window) {
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) {
@@ -2434,9 +1899,10 @@ const observer = new IntersectionObserver((entries) => {
       observer.unobserve(e.target);
     }
   });
-}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+}, { threshold: 0.01, rootMargin: '0px 0px -60px 0px' });
 
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+} else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
 
 // Nav active
 window.addEventListener('scroll', () => {
@@ -2458,8 +1924,8 @@ let audioCtx=null,masterGain=null,currentTrack=0,currentCat=0,isPlaying=false,ac
 
 const tracks=[
   {cat:0,icon:'🔔',name:'西藏颂钵 · 432Hz', sub:'基频432Hz · 深沉泛音列',   dur:18 },
-  {cat:0,icon:'🫧',name:'水晶颂钵 · 528Hz', sub:'爱的频率 · 明亮纯净泛音',  dur:16 },
-  {cat:0,icon:'🌌',name:'OM 宇宙嗡鸣',       sub:'136Hz 地球音 · 冥想引导',   dur:999},
+  {cat:0,icon:'🫧',name:'水晶颂钵 · 528Hz', sub:'明亮纯净泛音',  dur:16 },
+  {cat:0,icon:'🌌',name:'OM 宇宙嗡鸣',       sub:'136Hz · 持续低音',   dur:999},
   {cat:0,icon:'🪘',name:'铜锣低频共鸣',       sub:'深沉低频 · 宽频泛音',       dur:15 },
   {cat:0,icon:'🔕',name:'双钵拍频冥想',       sub:'两钵交替 · 缓慢拍频',       dur:22 },
   {cat:1,icon:'🌧',name:'夏日林中细雨',       sub:'带通雨声 · 鸟鸣',           dur:999},
@@ -2487,14 +1953,14 @@ function playBowl432(){
   function strike(t){ps.forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(as[i],t);g.gain.exponentialRampToValueAtTime(0.0001,t+15);o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+15.5);activeNodes.push(o);});}
   osc(432,0.025,audioCtx.currentTime);osc(433.4,0.020,audioCtx.currentTime);
   strike(audioCtx.currentTime+0.3);
-  setTimeout(function L(){if(!isPlaying||currentTrack!==0)return;strike(audioCtx.currentTime+0.5);setTimeout(L,18000);},18000);
+  later(function L(){if(!isPlaying||currentTrack!==0)return;strike(audioCtx.currentTime+0.5);later(L,18000);},18000);
 }
 function playBowl528(){
   const ps=[264,528,1056,1584,2640],as=[0.20,0.16,0.08,0.04,0.02];
   const lo=audioCtx.createOscillator(),lg=audioCtx.createGain();lo.frequency.value=0.22;lg.gain.value=1.8;lo.connect(lg);lo.start();activeNodes.push(lo);
   function strike(t){ps.forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;lg.connect(o.frequency);g.gain.setValueAtTime(as[i],t);g.gain.exponentialRampToValueAtTime(0.0001,t+13);o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+13.5);activeNodes.push(o);});}
   strike(audioCtx.currentTime+0.2);
-  setTimeout(function L(){if(!isPlaying||currentTrack!==1)return;strike(audioCtx.currentTime+0.3);setTimeout(L,16000);},16000);
+  later(function L(){if(!isPlaying||currentTrack!==1)return;strike(audioCtx.currentTime+0.3);later(L,16000);},16000);
 }
 function playOM(){
   const fs=[136.1,204.2,272.2,408.3,544.4],as=[0.22,0.12,0.07,0.04,0.02];
@@ -2505,22 +1971,22 @@ function playGong(){
   const df=[60,90,135,202,304],da=[0.25,0.15,0.10,0.06,0.03];
   function strike(t){const s=audioCtx.createBufferSource(),lp=audioCtx.createBiquadFilter(),g=audioCtx.createGain();s.buffer=getNBuf();lp.type='lowpass';lp.frequency.value=700;g.gain.setValueAtTime(0.28,t);g.gain.exponentialRampToValueAtTime(0.0001,t+11);s.connect(lp);lp.connect(g);g.connect(masterGain);s.start(t);activeNodes.push(s);df.forEach((f,i)=>{const o=audioCtx.createOscillator(),og=audioCtx.createGain();o.type='sine';o.frequency.value=f;og.gain.setValueAtTime(da[i],t);og.gain.exponentialRampToValueAtTime(0.0001,t+13);o.connect(og);og.connect(masterGain);o.start(t);o.stop(t+13.5);activeNodes.push(o);});}
   strike(audioCtx.currentTime+0.2);
-  setTimeout(function L(){if(!isPlaying||currentTrack!==3)return;strike(audioCtx.currentTime+0.5);setTimeout(L,15000);},15000);
+  later(function L(){if(!isPlaying||currentTrack!==3)return;strike(audioCtx.currentTime+0.5);later(L,15000);},15000);
 }
 function playDualBowl(){
   const bA=[396,594,792,1188],bB=[400,598,796,1192],aA=[0.18,0.10,0.06,0.03],aB=[0.15,0.08,0.04,0.02];
   function sA(t){bA.forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(aA[i],t);g.gain.exponentialRampToValueAtTime(0.0001,t+14);o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+14.5);activeNodes.push(o);});}
   function sB(t){bB.forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(aB[i],t);g.gain.exponentialRampToValueAtTime(0.0001,t+14);o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+14.5);activeNodes.push(o);});}
   sA(audioCtx.currentTime+0.3);
-  setTimeout(()=>{if(isPlaying&&currentTrack===4)sB(audioCtx.currentTime+0.3);},7000);
-  setTimeout(function L(){if(!isPlaying||currentTrack!==4)return;sA(audioCtx.currentTime+0.3);setTimeout(()=>{if(isPlaying&&currentTrack===4)sB(audioCtx.currentTime+0.3);},7000);setTimeout(L,22000);},22000);
+  later(()=>{if(isPlaying&&currentTrack===4)sB(audioCtx.currentTime+0.3);},7000);
+  later(function L(){if(!isPlaying||currentTrack!==4)return;sA(audioCtx.currentTime+0.3);later(()=>{if(isPlaying&&currentTrack===4)sB(audioCtx.currentTime+0.3);},7000);later(L,22000);},22000);
 }
 
 /* CAT 1 NATURE */
 function playRain(){
   fNoise('bandpass',1400,0.6,0.28);fNoise('lowpass',260,null,0.09);
-  function chirp(){if(!isPlaying||currentTrack!==5)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=2200+Math.random()*1400;o.frequency.setValueAtTime(f,audioCtx.currentTime);o.frequency.linearRampToValueAtTime(f*1.35,audioCtx.currentTime+0.08);o.frequency.linearRampToValueAtTime(f*0.82,audioCtx.currentTime+0.22);g.gain.setValueAtTime(0,audioCtx.currentTime);g.gain.linearRampToValueAtTime(0.07,audioCtx.currentTime+0.02);g.gain.linearRampToValueAtTime(0,audioCtx.currentTime+0.26);o.connect(g);g.connect(masterGain);o.start();o.stop(audioCtx.currentTime+0.30);activeNodes.push(o);setTimeout(chirp,2500+Math.random()*5500);}
-  setTimeout(chirp,1500);
+  function chirp(){if(!isPlaying||currentTrack!==5)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=2200+Math.random()*1400;o.frequency.setValueAtTime(f,audioCtx.currentTime);o.frequency.linearRampToValueAtTime(f*1.35,audioCtx.currentTime+0.08);o.frequency.linearRampToValueAtTime(f*0.82,audioCtx.currentTime+0.22);g.gain.setValueAtTime(0,audioCtx.currentTime);g.gain.linearRampToValueAtTime(0.07,audioCtx.currentTime+0.02);g.gain.linearRampToValueAtTime(0,audioCtx.currentTime+0.26);o.connect(g);g.connect(masterGain);o.start();o.stop(audioCtx.currentTime+0.30);activeNodes.push(o);later(chirp,2500+Math.random()*5500);}
+  later(chirp,1500);
 }
 function playOcean(){
   fNoise('lowpass',110,null,0.26);fNoise('bandpass',750,0.4,0.16);
@@ -2529,7 +1995,7 @@ function playOcean(){
 }
 function playStream(){
   fNoise('bandpass',3400,1.2,0.18);fNoise('bandpass',820,0.5,0.14);fNoise('lowpass',180,null,0.08);
-  function ins(){if(!isPlaying||currentTrack!==7)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=3900+Math.random()*700;g.gain.setValueAtTime(0.04,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.55);o.connect(g);g.connect(masterGain);o.start();o.stop(audioCtx.currentTime+0.6);activeNodes.push(o);setTimeout(ins,350+Math.random()*1100);}
+  function ins(){if(!isPlaying||currentTrack!==7)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=3900+Math.random()*700;g.gain.setValueAtTime(0.04,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.55);o.connect(g);g.connect(masterGain);o.start();o.stop(audioCtx.currentTime+0.6);activeNodes.push(o);later(ins,350+Math.random()*1100);}
   ins();
 }
 function playWind(){
@@ -2538,10 +2004,10 @@ function playWind(){
 }
 function playNight(){
   fNoise('lowpass',280,null,0.07);
-  function cricket(){if(!isPlaying||currentTrack!==9)return;const n=3+Math.floor(Math.random()*4);for(let i=0;i<n;i++)setTimeout(()=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=4300+Math.random()*500;g.gain.setValueAtTime(0.05,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.08);o.connect(g);g.connect(masterGain);o.start();o.stop(audioCtx.currentTime+0.10);activeNodes.push(o);},i*80);setTimeout(cricket,550+Math.random()*1700);}
+  function cricket(){if(!isPlaying||currentTrack!==9)return;const n=3+Math.floor(Math.random()*4);for(let i=0;i<n;i++)later(()=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=4300+Math.random()*500;g.gain.setValueAtTime(0.05,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.08);o.connect(g);g.connect(masterGain);o.start();o.stop(audioCtx.currentTime+0.10);activeNodes.push(o);},i*80);later(cricket,550+Math.random()*1700);}
   cricket();
-  function frog(){if(!isPlaying||currentTrack!==9)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=285+Math.random()*55;g.gain.setValueAtTime(0,audioCtx.currentTime);g.gain.linearRampToValueAtTime(0.09,audioCtx.currentTime+0.06);g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.5);o.connect(g);g.connect(masterGain);o.start();o.stop(audioCtx.currentTime+0.55);activeNodes.push(o);setTimeout(frog,4000+Math.random()*7000);}
-  setTimeout(frog,2000);
+  function frog(){if(!isPlaying||currentTrack!==9)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=285+Math.random()*55;g.gain.setValueAtTime(0,audioCtx.currentTime);g.gain.linearRampToValueAtTime(0.09,audioCtx.currentTime+0.06);g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.5);o.connect(g);g.connect(masterGain);o.start();o.stop(audioCtx.currentTime+0.55);activeNodes.push(o);later(frog,4000+Math.random()*7000);}
+  later(frog,2000);
 }
 
 /* CAT 2 PIANO */
@@ -2555,82 +2021,86 @@ function playMorning(){
   const pt=[[0,3.8],[2,3.5],[4,4.2],[3,3.2],[1,3.6],[5,5.2],[4,3.1],[2,3.6],[0,4.2],[3,4.6],[5,5.2],[6,4.0],[4,3.6],[2,3.2],[0,5.8]];
   const vs=[0.40,0.36,0.44,0.34,0.38,0.46,0.36,0.34,0.40,0.38,0.44,0.40,0.36,0.34,0.42];
   pad([130.81,164.81,196],audioCtx.currentTime+1,52,0.030);
-  function phrase(st){if(!isPlaying||currentTrack!==10)return;let t=st;pt.forEach(([idx,dur],i)=>{pn(sc[idx],t,dur*0.86,vs[i]);if(i%4===0)pn(sc[0]/2,t,2.2,0.14);t+=dur*0.70;});const tot=pt.reduce((s,[,d])=>s+d*0.70,0);setTimeout(()=>phrase(audioCtx.currentTime+1.5),tot*1000+1500);}
+  function phrase(st){if(!isPlaying||currentTrack!==10)return;let t=st;pt.forEach(([idx,dur],i)=>{pn(sc[idx],t,dur*0.86,vs[i]);if(i%4===0)pn(sc[0]/2,t,2.2,0.14);t+=dur*0.70;});const tot=pt.reduce((s,[,d])=>s+d*0.70,0);later(()=>phrase(audioCtx.currentTime+1.5),tot*1000+1500);}
   phrase(audioCtx.currentTime+1.0);
 }
 function playNocturne(){
   const Eb=311.13,F=349.23,G=392,Bb=466.16,C5=523.25,Eb5=622.25;
   const mel=[[Eb,5.2],[G,4.6],[Bb,5.8],[C5,5.2],[G,4.2],[F,5.2],[Eb,5.8],[Bb,4.6],[G,5.2],[F,4.6],[Eb,7.5],[C5,5.8],[Eb5,5.2],[Bb,5.8],[G,5.2],[F,4.6],[Eb,8.5]];
   pad([Eb/2,G/2,Bb/2],audioCtx.currentTime+0.5,55,0.036);
-  function phrase(st){if(!isPlaying||currentTrack!==11)return;let t=st;mel.forEach(([f,dur])=>{pn(f,t,dur*0.88,0.36+Math.random()*0.08);t+=dur*0.72;});const tot=mel.reduce((s,[,d])=>s+d*0.72,0);setTimeout(()=>phrase(audioCtx.currentTime+2.0),tot*1000+2000);}
+  function phrase(st){if(!isPlaying||currentTrack!==11)return;let t=st;mel.forEach(([f,dur])=>{pn(f,t,dur*0.88,0.36+Math.random()*0.08);t+=dur*0.72;});const tot=mel.reduce((s,[,d])=>s+d*0.72,0);later(()=>phrase(audioCtx.currentTime+2.0),tot*1000+2000);}
   phrase(audioCtx.currentTime+1.0);
 }
 function playAutumn(){
   const F=349.23,G=392,A=440,Bb=466.16,C5=523.25,D5=587.33;
   const mel=[[F,5.6],[A,5.1],[C5,6.2],[Bb,5.2],[G,5.6],[A,6.2],[F,5.6],[D5,5.2],[C5,6.8],[A,5.1],[F,7.8],[G,5.6],[Bb,5.2],[D5,6.2],[C5,5.6],[A,5.2],[F,8.5]];
   pad([F/2,A/2,C5/2],audioCtx.currentTime+0.5,52,0.034);
-  function phrase(st){if(!isPlaying||currentTrack!==12)return;let t=st;mel.forEach(([f,dur])=>{pn(f,t,dur*0.88,0.34+Math.random()*0.07);t+=dur*0.73;});const tot=mel.reduce((s,[,d])=>s+d*0.73,0);setTimeout(()=>phrase(audioCtx.currentTime+2.0),tot*1000+2000);}
+  function phrase(st){if(!isPlaying||currentTrack!==12)return;let t=st;mel.forEach(([f,dur])=>{pn(f,t,dur*0.88,0.34+Math.random()*0.07);t+=dur*0.73;});const tot=mel.reduce((s,[,d])=>s+d*0.73,0);later(()=>phrase(audioCtx.currentTime+2.0),tot*1000+2000);}
   phrase(audioCtx.currentTime+1.2);
 }
 function playRaindrop(){
   const A3=220,B3=246.94,C4=261.63,D4=293.66,E4=329.63,F4=349.23,G4=392,A4=440;
   const mel=[[A4,2.6],[E4,2.6],[C4,2.6],[A4,2.6],[E4,2.6],[C4,2.6],[G4,2.6],[D4,2.6],[B3,2.6],[G4,2.6],[D4,2.6],[B3,2.6],[F4,2.6],[C4,2.6],[A3,2.6],[E4,2.6],[C4,2.6],[A3,2.6],[E4,4.2],[A4,5.5]];
   pad([A3/2,C4/2,E4/2],audioCtx.currentTime+0.5,50,0.036);
-  function phrase(st){if(!isPlaying||currentTrack!==13)return;let t=st;mel.forEach(([f,dur])=>{pn(f,t,dur*0.80,0.32+Math.random()*0.07);t+=dur*0.68;});const tot=mel.reduce((s,[,d])=>s+d*0.68,0);setTimeout(()=>phrase(audioCtx.currentTime+1.5),tot*1000+1500);}
+  function phrase(st){if(!isPlaying||currentTrack!==13)return;let t=st;mel.forEach(([f,dur])=>{pn(f,t,dur*0.80,0.32+Math.random()*0.07);t+=dur*0.68;});const tot=mel.reduce((s,[,d])=>s+d*0.68,0);later(()=>phrase(audioCtx.currentTime+1.5),tot*1000+1500);}
   phrase(audioCtx.currentTime+0.8);
 }
 function playDawn(){
   const G3=196,B3=246.94,D4=293.66,E4=329.63,G4=392,C4=261.63,A3=220;
   const chords=[[G3,B3,D4,G4],[E4/2,G3,B3,E4],[C4/2,E4/2,G3,C4],[D4/2,A3,D4,G4]];
   let ci=0;
-  function playChord(){if(!isPlaying||currentTrack!==14)return;const ch=chords[ci%chords.length];ch.forEach(f=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.value=0;g.gain.linearRampToValueAtTime(0.050,audioCtx.currentTime+3.5);g.gain.linearRampToValueAtTime(0,audioCtx.currentTime+14);o.connect(g);g.connect(masterGain);o.start();o.stop(audioCtx.currentTime+14.5);activeNodes.push(o);});ci++;setTimeout(playChord,12500);}
+  function playChord(){if(!isPlaying||currentTrack!==14)return;const ch=chords[ci%chords.length];ch.forEach(f=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.value=0;g.gain.linearRampToValueAtTime(0.050,audioCtx.currentTime+3.5);g.gain.linearRampToValueAtTime(0,audioCtx.currentTime+14);o.connect(g);g.connect(masterGain);o.start();o.stop(audioCtx.currentTime+14.5);activeNodes.push(o);});ci++;later(playChord,12500);}
   playChord();
 }
 
 const playerFns=[playBowl432,playBowl528,playOM,playGong,playDualBowl,playRain,playOcean,playStream,playWind,playNight,playMorning,playNocturne,playAutumn,playRaindrop,playDawn];
 
 function initCtx(){if(audioCtx)return;_rv=null;_rvg=null;_nb=null;audioCtx=new(window.AudioContext||window.webkitAudioContext)();masterGain=audioCtx.createGain();masterGain.gain.value=volumeLevel;masterGain.connect(audioCtx.destination);}
-function stopAll(){if(autoNextTimer){clearTimeout(autoNextTimer);autoNextTimer=null;}activeNodes.forEach(n=>{try{n.stop();}catch(e){}});activeNodes=[];_rv=null;_rvg=null;}
-function startTrack(idx){stopAll();initCtx();if(audioCtx.state==='suspended')audioCtx.resume();currentTrack=idx;currentCat=tracks[idx].cat;isPlaying=true;playerFns[idx]();const dur=tracks[idx].dur;if(dur<999)autoNextTimer=setTimeout(autoNext,(dur+1)*1000);updateUI();}
+const trackTimers=new Set();
+function later(fn,ms){const t=setTimeout(()=>{trackTimers.delete(t);fn()},ms);trackTimers.add(t);return t}
+function stopAll(){trackTimers.forEach(t=>clearTimeout(t));trackTimers.clear();if(autoNextTimer){clearTimeout(autoNextTimer);autoNextTimer=null;}activeNodes.forEach(n=>{try{n.stop();}catch(e){}});activeNodes=[];_rv=null;_rvg=null;}
+function startTrack(idx){stopAll();try{initCtx()}catch(e){isPlaying=false;document.getElementById('ap-name').textContent='暂时无法播放，请换浏览器或稍后再试';return;}if(audioCtx.state==='suspended')audioCtx.resume();currentTrack=idx;currentCat=tracks[idx].cat;isPlaying=true;playerFns[idx]();const dur=tracks[idx].dur;if(dur<999)autoNextTimer=setTimeout(autoNext,(dur+1)*1000);updateUI();}
 function autoNext(){if(!isPlaying)return;const ct=tracks.map((t,i)=>({...t,i})).filter(t=>t.cat===currentCat);const p=ct.findIndex(t=>t.i===currentTrack);startTrack(ct[(p+1)%ct.length].i);}
 function togglePlay(){if(!audioCtx){startTrack(currentTrack);return;}if(isPlaying){isPlaying=false;stopAll();if(audioCtx.state==='running')audioCtx.suspend();}else{startTrack(currentTrack);}updateUI();}
 function switchCat(cat){currentCat=cat;const first=tracks.findIndex(t=>t.cat===cat);if(isPlaying)startTrack(first);else{currentTrack=first;renderTrackList(cat);updateUI();}}
-function switchTrackDirect(idx){currentTrack=idx;currentCat=tracks[idx].cat;if(isPlaying)startTrack(idx);else updateUI();}
+function switchTrackDirect(idx){currentTrack=idx;currentCat=tracks[idx].cat;startTrack(idx);}
 function nextTrack(){const ct=tracks.map((t,i)=>({...t,i})).filter(t=>t.cat===currentCat);const p=ct.findIndex(t=>t.i===currentTrack);startTrack(ct[(p+1)%ct.length].i);}
 function prevTrack(){const ct=tracks.map((t,i)=>({...t,i})).filter(t=>t.cat===currentCat);const p=ct.findIndex(t=>t.i===currentTrack);startTrack(ct[(p-1+ct.length)%ct.length].i);}
 function setVolume(v){volumeLevel=parseFloat(v);if(masterGain)masterGain.gain.value=volumeLevel;}
-function showAudioPanel(){document.getElementById('audio-player').classList.remove('hidden');document.getElementById('audio-toggle').classList.add('panel-open');if(!isPlaying)startTrack(currentTrack);}
-function hideAudioPanel(){document.getElementById('audio-player').classList.add('hidden');document.getElementById('audio-toggle').classList.remove('panel-open');}
+function showAudioPanel(){closeMoodBubble();document.getElementById('audio-player').classList.remove('hidden');document.getElementById('audio-toggle').classList.add('panel-open');document.getElementById('play-btn').focus();}
+function hideAudioPanel(){if(isPlaying)togglePlay();document.getElementById('audio-player').classList.add('hidden');document.getElementById('audio-toggle').classList.remove('panel-open');}
 function renderTrackList(cat){const list=document.getElementById('ap-track-list');if(!list)return;list.innerHTML='';tracks.forEach((t,i)=>{if(t.cat!==cat)return;const btn=document.createElement('button');btn.className='ap-track-btn'+(i===currentTrack?' active':'');btn.id='track-btn-'+i;btn.onclick=()=>switchTrackDirect(i);btn.innerHTML=`<span class="ap-track-btn-icon">${t.icon}</span><span class="ap-track-btn-label">${t.name}<small style="display:block;font-size:.63rem;color:rgba(255,255,255,0.28);margin-top:.1rem">${t.sub}</small></span>`;list.appendChild(btn);});}
-function updateUI(){document.getElementById('play-btn').textContent=isPlaying?'⏸':'▶';const t=tracks[currentTrack];document.getElementById('ap-icon').textContent=t.icon;document.getElementById('ap-name').textContent=t.name;document.getElementById('audio-toggle-label').textContent=isPlaying?'正在播放':'疗愈音乐';[0,1,2].forEach(i=>document.getElementById('cat-btn-'+i)?.classList.toggle('active',i===t.cat));renderTrackList(t.cat);}
+function updateUI(){document.getElementById('play-btn').textContent=isPlaying?'■':'▶';const t=tracks[currentTrack];document.getElementById('ap-icon').textContent=t.icon;document.getElementById('ap-name').textContent=t.name;document.getElementById('audio-toggle-label').textContent=isPlaying?'正在播放':'疗愈音乐';[0,1,2].forEach(i=>document.getElementById('cat-btn-'+i)?.classList.toggle('active',i===t.cat));renderTrackList(t.cat);}
 
-renderTrackList(0);
+updateUI();
 
 /* MOOD BUBBLE */
 let recommendedTrack=0;
 const moodMap=[
-  {trackIdx:0, emoji:'🔔',text:'平静的时刻，西藏颂钵 432Hz 最适合你。\n古老的振动带你轻轻放空，进入当下。',   icon:'🔔',name:'西藏颂钵 · 432Hz',sub:'颂钵冥想 · 深沉泛音列'},
-  {trackIdx:5, emoji:'🌿',text:'感到紧绷时，自然的声音是最好的解药。\n雨声与鸟鸣会慢慢松开你肩膀的力气。', icon:'🌧',name:'夏日林中细雨',     sub:'自然音景 · 雨声·风声·鸟鸣'},
+  {trackIdx:0, emoji:'🔔',text:'平静的时刻，西藏颂钵 432Hz 可以试一试。\n古老的振动带你轻轻放空，进入当下。',   icon:'🔔',name:'西藏颂钵 · 432Hz',sub:'颂钵冥想 · 深沉泛音列'},
+  {trackIdx:5, emoji:'🌿',text:'感到紧绷时，可以试着听一段雨声。\n听听雨声和鸟鸣，留意自己的感受。', icon:'🌧',name:'夏日林中细雨',     sub:'自然音景 · 雨声·风声·鸟鸣'},
   {trackIdx:10,emoji:'🎹',text:'低落的时候，温柔的钢琴最懂你。\n清晨五声调慢慢流淌，像一个轻声的拥抱。',icon:'🌅',name:'五声晨曲',          sub:'古典钢琴 · C五声 · 清晨感'},
 ];
 function chooseMood(idx){const m=moodMap[idx];recommendedTrack=m.trackIdx;document.getElementById('mb-res-emoji').textContent=m.emoji;document.getElementById('mb-res-text').textContent=m.text;document.getElementById('mb-res-icon').textContent=m.icon;document.getElementById('mb-res-name').textContent=m.name;document.getElementById('mb-res-sub').textContent=m.sub;document.getElementById('mb-step1').style.display='none';document.getElementById('mb-step2').style.display='block';}
 function playRecommended(){closeMoodBubble();const cat=tracks[recommendedTrack].cat;currentCat=cat;[0,1,2].forEach(i=>document.getElementById('cat-btn-'+i)?.classList.toggle('active',i===cat));renderTrackList(cat);showAudioPanel();startTrack(recommendedTrack);}
-function closeMoodBubble(){const el=document.getElementById('mood-bubble');el.classList.add('hiding');setTimeout(()=>{el.style.display='none';},320);}
-setTimeout(()=>{const el=document.getElementById('mood-bubble');if(el)el.style.display='block';},2000);
+function closeMoodBubble(){document.getElementById('mood-bubble').style.display='none';}
+document.querySelectorAll('.self-check button').forEach((b,i)=>b.onclick=()=>{
+ if(i===2){hideAudioPanel();closeMoodBubble()}
+ document.getElementById('response').textContent=['可以先停在这里，记下喜欢的声音。','没关系。可以换成安静休息，也可以试着写两句。','已停止本站音乐。请先休息一会儿，必要时点击顶部“找真人帮助”。'][i]
+});
+function showMood(){
+  hideAudioPanel();
+  document.getElementById('mb-step1').style.display='block';
+  document.getElementById('mb-step2').style.display='none';
+  const bubble=document.getElementById('mood-bubble');
+  bubble.style.display='block';bubble.querySelector('button').focus();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMoodBubble();hideAudioPanel()}});
+window.addEventListener('pagehide',()=>{if(isPlaying)togglePlay()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&isPlaying)togglePlay()});
+document.querySelectorAll('a[href^="tel:"],a[href^="#"],a[target="_blank"]').forEach(a=>a.addEventListener('click',()=>{closeMoodBubble();hideAudioPanel()}));
 </script>
 
 
-<!-- FastGPT 悬浮气泡入口 -->
-<script
-  type="text/javascript"
-  src="https://cloud.fastgpt.cn/js/iframe.js"
-  id="chatbot-iframe"
-  data-bot-src="https://cloud.fastgpt.cn/chat/share?shareId=jCY7EeQ8NZM1M9dfgCWJ2iVw"
-  data-default-open="false"
-  data-drag="false"
-  data-open-icon="data:image/svg+xml;base64,PHN2ZyB0PSIxNjkwNTMyNzg1NjY0IiBjbGFzcz0iaWNvbiIgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHAtaWQ9IjQxMzIiIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj48cGF0aCBkPSJNNTEyIDMyQzI0Ny4wNCAzMiAzMiAyMjQgMzIgNDY0QTQxMC4yNCA0MTAuMjQgMCAwIDAgMTcyLjQ4IDc2OEwxNjAgOTY1LjEyYTI1LjI4IDI1LjI4IDAgMCAwIDM5LjA0IDIyLjRsMTY4LTExMkE1MjguNjQgNTI4LjY0IDAgMCAwIDUxMiA4OTZjMjY0Ljk2IDAgNDgwLTE5MiA0ODAtNDMyUzc3Ni45NiAzMiA1MTIgMzJ6IG0yNDQuOCA0MTZsLTM2MS42IDMwMS43NmExMi40OCAxMi40OCAwIDAgMS0xOS44NC0xMi40OGw1OS4yLTIzMy45MmgtMTYwYTEyLjQ4IDEyLjQ4IDAgMCAxLTcuMzYtMjMuMzZsMzYxLjYtMzAxLjc2YTEyLjQ4IDEyLjQ4IDAgMCAxIDE5Ljg0IDEyLjQ4bC01OS4yIDIzMy45MmgxNjBhMTIuNDggMTIuNDggMCAwIDEgOCAyMi4wOHoiIGZpbGw9IiM0ZTgzZmQiIHAtaWQ9IjQxMzMiPjwvcGF0aD48L3N2Zz4="
-  data-close-icon="data:image/svg+xml;base64,PHN2ZyB0PSIxNjkwNTM1NDQxNTI2IiBjbGFzcz0iaWNvbiIgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHAtaWQ9IjYzNjciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj48cGF0aCBkPSJNNTEyIDEwMjRBNTEyIDUxMiAwIDEgMSA1MTIgMGE1MTIgNTEyIDAgMCAxIDAgMTAyNHpNMzA1Ljk1NjU3MSAzNzAuMzk1NDI5TDQ0Ny40ODggNTEyIDMwNS45NTY1NzEgNjUzLjYwNDU3MWE0NS41NjggNDUuNTY4IDAgMSAwIDY0LjQzODg1OCA2NC40Mzg4NThMNTEyIDU3Ni41MTJsMTQxLjYwNDU3MSAxNDEuNTMxNDI5YTQ1LjU2OCA0NS41NjggMCAwIDAgNjQuNDM4ODU4LTY0LjQzODg1OEw1NzYuNTEyIDUxMmwxNDEuNTMxNDI5LTE0MS42MDQ1NzFhNDUuNTY4IDQ1LjU2OCAwIDEgMC02NC40Mzg4NTgtNjQuNDM4ODU4TDUxMiA0NDcuNDg4IDM3MC4zOTU0MjkgMzA1Ljk1NjU3MWE0NS41NjggNDUuNTY4IDAgMCAwLTY0LjQzODg1OCA2NC40Mzg4NTh6IiBmaWxsPSIjNGU4M2ZkIiBwLWlkPSI2MzY4Ij48L3BhdGg+PC9zdmc+"
-  defer
-></script>
 </body>
 </html>

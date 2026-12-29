@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>悦音智语 · 听一会儿，写两句</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:85px}body{margin:0;background:#faf9f5;color:#152e30;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}header{background:#faf9f5f7;position:sticky;top:0;z-index:4;border-bottom:1px solid #e4e6df}nav,main,footer{max-width:1100px;margin:auto;padding:0 30px}nav,.row{display:flex;align-items:center;gap:20px}nav{height:72px}nav b{font-size:21px;letter-spacing:2px;margin-right:auto}nav b span{color:#42746b}a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer}button{background:none;border:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #be6132;outline-offset:4px}.btn,nav a:last-child{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 20px;border-radius:30px;background:#174d47;color:white;font-weight:600}nav a:last-child{background:#f5e7db;color:#80431c;font-size:15px}.hero{display:grid;grid-template-columns:1fr 42%;gap:24px;align-items:center;padding:52px 0 38px}.label,small{font-size:13px;letter-spacing:2px;color:#43665c;font-weight:650}h1,h2,h3,p{margin:0}h1{font:700 clamp(32px,4.1vw,50px)/1.38 "Noto Serif CJK SC",serif;letter-spacing:1px;margin:14px 0 16px}p{color:#485e5b}h2{font-size:23px}h3{font-size:19px}.hero .row{margin:25px 0 15px;flex-wrap:wrap}.link{color:#175b51;text-decoration:underline;text-underline-offset:5px}.player{border-radius:26px;background:#163e3b;color:white;overflow:hidden;position:relative}.player svg{display:block;width:100%;height:auto}.player .row{padding:18px 24px;justify-content:space-between}.player small{color:#c3dbd0;letter-spacing:1px}.player button{border:1px solid #90bab0;border-radius:24px;min-height:46px;padding:7px 15px}.player button:hover{background:#365f5c}.note{font-size:14px;line-height:1.7}.choices{border-top:1px solid #ced9d3;padding-top:25px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 26px}article{display:flex;flex-direction:column;align-items:flex-start;padding:24px;border-radius:20px;background:#e6efea}article:nth-child(2){background:#f7ebde}article:nth-child(3){background:#e9e9f4}article p{margin:9px 0 16px;font-size:15px}article button{margin-top:auto;min-height:44px;padding:0;font-weight:650}article button:hover{text-decoration:underline}article h3{margin-top:8px}section{margin:36px 0}details{padding:16px 0;border-top:1px solid #ced9d3}summary{font-weight:bold;cursor:pointer}details p{margin:10px 0}#help{background:#fff;border:1px solid #d9e2dc;border-radius:20px;padding:24px}#help p{margin-top:8px}#help a{font-weight:700;color:#933c1b;display:inline-block;padding:6px;text-decoration:underline}footer{font-size:14px;padding-bottom:38px;color:#50645d}dialog{padding:28px;border:0;border-radius:20px;width:min(460px,93vw);color:inherit}dialog::backdrop{background:#0b29299e}dialog p{margin:12px 0}#sample{background:#eef3ec;color:#173b33;padding:16px;border-radius:12px;user-select:all}dialog .row{justify-content:space-between;gap:8px;flex-wrap:wrap}dialog button{min-height:44px}.close{float:right}.sub{color:#43665c;font-size:14px}
+@media(max-width:740px){nav,main,footer{padding-inline:18px}nav{height:62px;gap:12px}nav b{font-size:17px;letter-spacing:0}nav a{font-size:14px}nav a:last-child{padding:5px 12px;min-height:42px}.hero,.choices{grid-template-columns:1fr}.hero{padding:28px 0 20px;gap:18px}.hero .row{gap:12px;margin:18px 0 10px}.hero .btn{padding-inline:16px}.player svg{max-height:150px;object-fit:cover}.player .row{padding:12px 16px}article{padding:18px}article p{margin-bottom:4px}.choices{gap:12px}dialog{padding:18px}footer{padding-bottom:24px}}
+</style>
+<header><nav><b><span>♫</span> 悦音智语</b><a href="#more">更多工具</a><a href="#help">找真人帮助</a></nav></header>
+<main>
+<div class="hero">
+<div><div class="label">校园音乐空间　/　放松 · 表达 · 创造</div>
+<h1>给今天留一小段<br>自己的旋律。</h1>
+<p>可以听半分钟音乐，也可以直接说说心里话。<br>不必先填问卷，不知道怎么开口也没关系。</p>
+<div class="row"><button class="btn" data-id="0">我想聊聊　↗</button><a class="link" href="#choose">选一个小练习 ↓</a></div>
+<p class="note">AI 对话在 FastGPT 打开。请隐去身份信息。这里没有实时救援服务。</p></div>
+<div class="player" id="music">
+<svg viewBox="0 0 460 240" role="img" aria-label="暖色落日下，层叠的青山与湖面声波" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9ccbc5"/><stop offset="1" stop-color="#f4e3b9"/></linearGradient></defs>
+<rect width="460" height="240" fill="url(#sky)"/><circle cx="304" cy="102" r="59" fill="#ffebc5"/>
+<path d="M0 60Q74 64 140 128T280 149Q400 85 460 84V240H0" fill="#78a99d"/>
+<path d="M0 145Q74 110 142 142T301 155Q396 105 460 127V240H0" fill="#447d75"/>
+<path d="M0 157Q93 133 192 183T460 143V240H0" fill="#28615a"/>
+<path d="M0 193Q140 165 259 207T460 175V240H0" fill="#163e3b"/>
+<g id="wave" stroke="#fff9df" stroke-linecap="round" stroke-width="2.5"></g></svg>
+<div class="row"><div><b>湖面微光</b><br><small id="status" aria-live="polite">原创合成音景 · 30 秒</small></div><button id="play">▶ 试听</button></div></div>
+</div>
+<div class="choices" id="choose">
+<article><small>01　放松</small><h3>试讲前，给自己半分钟</h3><p>调低音量，听听每个音消失前的那一小段空白。觉得不舒服就停下。</p><button id="listen">听一段音景 →</button></article>
+<article><small>02　表达</small><h3>有些话只想被听见</h3><p>从一句“今天让我最在意的是……”开始。可以先告诉助手，暂时不用给建议。</p><button data-id="1">试试这样开口 ↗</button></article>
+<article><small>03　创造</small><h3>写下今天的两句歌词</h3><p>第一句写一个校园画面，第二句写一种期待。不必说出真实的人名和经历。</p><button data-id="2">和歌曲助手一起写 ↗</button></article>
+</div>
+<section id="help"><h2>想找人帮忙时</h2><p>可以发给辅导员：“老师，我想约一次心理咨询，方便告诉我本校区最新的预约方式吗？”</p><p><strong>校内心理咨询中心</strong>（具体值班及假期安排以电话或现场确认为准）：<br>· 海珠校区：田家炳大楼二楼心理咨询室（周一至周五 10:20–11:50、14:00–18:30）｜现场预约 / 电话 <a href="tel:02034114108">020-34114108</a> / <span style="white-space:nowrap">QQ 2992815527</span><br>· 花都校区：实验楼 205、207（周一至周五 8:30–12:00、14:00–17:00）｜实验楼 205 现场预约 / 电话 <a href="tel:02036967712">020-36967712</a> / <span style="white-space:nowrap">QQ 3505585061</span></p><p>广州市 24 小时心理危机干预热线 <a href="tel:02081899120">020-81899120</a> ｜ 中国大陆心理援助 <a href="tel:12356">12356</a>。如已受伤或面临紧迫危险，请立即拨打 <a href="tel:120">120</a>，需要警方到场请拨 <a href="tel:110">110</a>。尽快请身边可信任的人陪同，不要等待聊天回复。</p></section>
+<section id="more"><details open><summary>校园生活与师范生成长</summary><p>奖助、请假、办事流程　<button class="link" data-id="3">问二师小导 ↗</button></p><p>试讲、备课、课堂活动　<button class="link" data-id="4">找教学设计助手 ↗</button></p></details>
+<details><summary>从线上体验走进工作坊</summary><p>项目曾开展“舞动身心”“AI 心声”等活动。你可以带着一小段原创歌词，向辅导员了解近期是否有体验课或工作坊。往期活动不代表正在招生，展示作品完全自愿。</p><a href="index.html#about" target="_blank" rel="noopener noreferrer" class="link">查看项目介绍 ↗</a></details>
+<details><summary>对话、问卷与隐私</summary><p>此页的试听在浏览器内生成，不录音。使用 AI 时会进入第三方 FastGPT 页面，对话可能被留存。请勿上传学生名单、聊天截图或量表结果。示例只有手动粘贴、发送后才会出现在对话里。</p><p>问卷独立自愿，本站与线上智能体入口均不以填表为使用前提。助手无法替你预约或确认有人已收到求助。若链接打不开，仍可在本页试听和查看求助方式。</p></details></section>
+</main><footer>悦音智语　·　校园音乐体验页　/　AI 建议仅供参考，不提供诊断或治疗。</footer>
+<dialog id="box" aria-labelledby="title"><button class="close" aria-label="关闭" onclick="this.parentNode.close()">关闭 ×</button><h2 id="title"></h2><p class="sub">可复制这句，也可以直接进入，自己写。</p><p id="sample"></p><p class="note" id="hint"></p><div class="row"><button id="copy" class="link" aria-live="polite">复制示例</button><a target="_blank" class="btn" rel="noopener noreferrer" id="go">打开 FastGPT ↗</a></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const list=[
+['音乐疗愈学习伙伴','明天第一次试讲，我有点紧张，陪我聊两句好吗？','jCY7EeQ8NZM1M9dfgCWJ2iVw'],
+['音乐疗愈学习伙伴','我暂时不想听音乐，也不需要建议。今天有件事我很在意，能先听我说吗？','jCY7EeQ8NZM1M9dfgCWJ2iVw'],
+['歌曲创作助手','用“雨后的操场”和“重新出发”写两句原创歌词，先给两个版本，让我选。','rUXYXw1yiLkDb3VYxB8ZEIxR'],
+['二师小导','我想了解本学期助学金的申请流程，请列出需要核实的材料和学校通知出处。','kySYu8gpb20PsEBNvzWZim17'],
+['教学设计助手','请为初一音乐课设计一个五分钟的节奏导入。给出教师提问、学生活动和检查理解的办法。','bQPWeeldjQGrzFMTXTlom4Af']
+];
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
+stop();let [title,sample,key]=list[b.dataset.id];$('title').textContent=title;$('box').querySelector('.sub').textContent=b.dataset.id==='2'?'可把示例填入“歌曲主题”，其他项可以先留空。':'可复制这句，也可以直接进入，自己写。';$('sample').textContent=sample;$('go').href='https://cloud.fastgpt.cn/chat/share?shareId='+key;$('copy').textContent='复制示例';$('hint').textContent='即将前往第三方服务，对话可能被留存。请隐去身份信息，不上传私人资料。没有实时人工值守。';$('box').showModal()
+});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('sample').textContent);$('copy').textContent='已复制'}catch{const r=document.createRange();r.selectNodeContents($('sample'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='请手动复制选中文字'}};
+for(let i=0;i<57;i++){const h=2+Math.pow(Math.sin(i*.24),2)*(8+Math.pow(Math.cos(i*.44),2)*19);$('wave').insertAdjacentHTML('beforeend','<path d="M'+(62+i*6)+' '+(182-h)+'v'+2*h+'"/>')}
+let ctx,timer,run=0;
+function stop(){run++;clearInterval(timer);if(ctx)ctx.close().catch(()=>{});ctx=null;$('play').textContent='▶ 试听';$('listen').textContent='听一段音景 →';$('status').textContent='原创合成音景 · 30 秒'}
+async function toggle(){
+if(ctx){stop();return}let token=++run;
+try{ctx=new AudioContext();await ctx.resume();if(token!==run)return;
+let begin=ctx.currentTime;
+[0,4,7,11,14,7,4,2,0,7,11,14,16,11,7,4,2,0].forEach((n,i)=>{
+let time=begin+i*1.53,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=220*2**(n/12);g.gain.setValueAtTime(0,time);g.gain.linearRampToValueAtTime(.065,time+.32);g.gain.exponentialRampToValueAtTime(.0001,time+3.8);o.connect(g).connect(ctx.destination);o.start(time);o.stop(time+3.9)});
+$('play').textContent='■ 停止';$('listen').textContent='停止播放';$('status').textContent='剩余 30 秒';
+timer=setInterval(()=>{let n=Math.ceil(30-ctx.currentTime+begin);if(n<=0)stop();else $('status').textContent='剩余 '+n+' 秒'},250)
+}catch{if(token===run){stop();$('status').textContent='当前无法播放，可稍后再试'}}}
+$('play').onclick=toggle;$('listen').onclick=()=>{$('music').scrollIntoView({block:'center'});toggle()};document.querySelectorAll('a[href="#help"],a[href^="tel:"]').forEach(el=>el.addEventListener('click',stop));window.addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+</script></html>
